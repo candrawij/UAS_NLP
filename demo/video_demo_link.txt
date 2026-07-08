@@ -1,0 +1,12 @@
+Link youtube demo:
+https://youtu.be/K0thx0JVjZY?si=0YNs51UdFlYX6NiM
+
+Halaman admin:
+http://localhost:3000/admin
+(portnya disesuaikan)
+
+password halaman admin:
+kemah2026
+
+link GitHub:
+https://github.com/candrawij/UAS_NLP.git

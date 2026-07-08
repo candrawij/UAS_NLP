@@ -40,42 +40,158 @@ UAS_NLP/
 
 ---
 
-## Cara Menjalankan
+## Panduan Instalasi & Cara Menjalankan
 
-### 1. Backend (FastAPI)
-```bash
-# Di folder UAS_NLP
-pip install -r requirements.txt
-uvicorn backend.main:app --reload --port 8000
-```
-API tersedia di: `http://localhost:8000`  
-Dokumentasi Swagger: `http://localhost:8000/docs`
+### 1. Prasyarat Sistem
+* Python 3.10+
+* Node.js 18+
+* npm 9+
 
-### 2. Frontend (Next.js)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Aplikasi tersedia di: `http://localhost:3000`
+### 2. Langkah Setup Awal & Instalasi
+1. **Salin Environment Variables**:
+   ```bash
+   copy .env.example .env
+   ```
+   Buka berkas `.env` dan pastikan `SAGCN_ROOT` mengarah ke folder proyek Anda (contoh: `SAGCN_ROOT=E:/UAS_NLP`).
 
-### 3. Menjalankan Notebook
+2. **Instalasi Backend**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Instalasi Frontend**:
+   ```bash
+   cd frontend
+   npm install
+   cd ..
+   ```
+
+### 3. Menjalankan Aplikasi
+* **Jalankan Backend (FastAPI)**:
+  ```bash
+  # Di folder root UAS_NLP
+  uvicorn backend.main:app --reload --port 8000
+  ```
+  API akan tersedia di: `http://localhost:8000` dan Swagger Docs di `http://localhost:8000/docs`.
+
+* **Jalankan Frontend (Next.js)**:
+  ```bash
+  cd frontend
+  npm run dev
+  ```
+  Aplikasi web dapat diakses di browser pada: `http://localhost:3000`.
+
+---
+
+## Cara Training Model
+
+Anda dapat melatih ulang model ABSA (*Aspect-Based Sentiment Analysis*) dan NER (*Named Entity Recognition*) menggunakan dataset terbaru melalui dua cara:
+
+### 1. Menggunakan Standalone Script (Sangat Direkomendasikan)
+* **Training Model ABSA**:
+  ```bash
+  python src/train_absa.py
+  ```
+  *Output*: Menyimpan model terlatih ke `models/absa_model.joblib` dan laporan evaluasi ke `data/processed/absa_evaluation.json`.
+
+* **Training Model NER**:
+  ```bash
+  python src/train_ner.py
+  ```
+  *Output*: Menyimpan model berbasis pola ke `models/ner_model.joblib` dan metrik token-level ke `data/ner/ner_evaluation.json`.
+
+### 2. Menggunakan Notebook Eksperimen
+Jalankan langkah-langkah eksperimen terurut dari rubrik UAS:
 ```bash
-# Soal 01
 python notebooks/soal01_analisis_rancangan.py
-
-# Soal 02
 python notebooks/soal02_preprocessing_similarity.py
-
-# Soal 03 (ABSA)
 python notebooks/soal03_absa_modeling.py
-
-# Soal 04 (NER) — generate dataset + train + evaluasi
-python data/ner/generate_ner_dataset.py
 python notebooks/soal04_ner_bio_tagging.py
-
-# Soal 05 (Integrasi)
 python notebooks/soal05_integrasi_uiux.py
+```
+
+### 3. Rekonstruksi Pipeline Data Lengkap (Membangun Ulang dari Raw Data)
+Jika Anda memperbarui dataset mentah di `data/raw/corpus_master.csv` (ulasan baru) atau `data/raw/info_tempat.csv` (metadata baru), jalankan seluruh urutan skrip pipeline berikut untuk membangun ulang model, profil, dan indeks pencarian semantik dari awal:
+
+1. **Preprocessing (Pembersihan Teks)**:
+   ```bash
+   python src/preprocessing.py
+   ```
+   *Proses*: Membersihkan ulasan mentah di `corpus_master.csv` dan menghasilkan `data/processed/reviews_clean.csv`.
+
+2. **LLM Tagging (Anotasi Aspek & Sentimen)**:
+   ```bash
+   python src/cps_prompt1.py
+   python src/cps_prompt2.py
+   ```
+   *Proses*: Melakukan ekstraksi aspek dan sentimen tagging ulasan bersih untuk memproduksi berkas `data/processed/reviews_tagged.csv`. (Menggunakan rule-based fallback jika Ollama lokal tidak aktif).
+
+3. **Build Profile Sentimen (Agregasi Profil Tempat)**:
+   ```bash
+   python src/profile_builder.py
+   ```
+   *Proses*: Menggabungkan ulasan berlabel dengan metadata `info_tempat.csv` untuk merangkum performa per aspek lokasi kemah di `data/processed/place_profiles.json`.
+
+4. **Build FAISS Embedding Index (Pencarian Semantik)**:
+   ```bash
+   python src/embedder.py
+   ```
+   *Proses*: Membuat representasi vektor (SBERT embeddings) dari profil tempat kemah dan membangun indeks FAISS (`data/embeddings/index.faiss`) untuk pencarian semantik.
+
+5. **Latih Ulang Model ML Akhir**:
+   Jalankan skrip latihan mandiri (`train_absa.py` & `train_ner.py`) seperti dijelaskan pada Poin 1 untuk memperbarui metrik evaluasi akhir.
+
+
+---
+
+## Contoh Penggunaan
+
+### 1. Pengujian Model via CLI (Inference)
+Gunakan skrip CLI interaktif untuk memprediksi sentimen ulasan dan mengekstrak entitas penting secara instan:
+```bash
+python src/predict.py --text "Camping di Gunung Prau harganya 25 ribu sangat asri pemandangannya" --mode both
+```
+
+**Hasil Output CLI**:
+```text
+============================================================
+INPUT TEKS : "Camping di Gunung Prau harganya 25 ribu sangat asri pemandangannya"
+============================================================
+
+--- [ABSA Prediction] ---
+  • Aspek: suasana      | Sentimen: POSITIF  | Kata Kunci: asri
+  • Aspek: pemandangan  | Sentimen: POSITIF  | Kata Kunci: pemandangan, gunung
+  • Aspek: harga        | Sentimen: POSITIF  | Kata Kunci: harga
+
+--- [NER Entity Extraction] ---
+  • [LOC] "Gunung Pra" (index: 11-21)
+  • [PRICE] "25 ribu" (index: 32-39)
+============================================================
+```
+
+### 2. API Request Rekomendasi Tempat (Semantic Search)
+**Request Payload** (`POST /api/recommend`):
+```json
+{
+  "query": "tempat camping keluarga sejuk toilet bersih",
+  "k": 3
+}
+```
+
+**Response Output**:
+```json
+{
+  "query": "tempat camping keluarga sejuk toilet bersih",
+  "results": [
+    {
+      "nama_tempat": "Pinusia Park",
+      "skor_relevansi": 0.825,
+      "kabupaten_kota": "Semarang",
+      "htm": 20000,
+      "fasilitas": "Toilet, Mushola, Camping Area, Cafe"
+    }
+  ]
+}
 ```
 
 ---
@@ -130,4 +246,5 @@ python notebooks/soal05_integrasi_uiux.py
 | `/api/dashboard/metrics` | GET | Mengambil metrik performa model ABSA & NER |
 | `/api/admin/places` | GET/POST | Manajemen data tempat oleh admin |
 | `/api/admin/places/{id}` | PUT/DELETE | Update/hapus data tempat oleh admin |
+
 
