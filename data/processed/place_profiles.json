@@ -1,0 +1,704 @@
+[
+  {
+    "nama_tempat": "Campgrounds Mbalong Sepakung",
+    "lokasi": "Kabupaten Semarang",
+    "rating_rata2": 4.8462,
+    "jumlah_ulasan": 39,
+    "gmaps_link": "https://maps.app.goo.gl/Vc5ceDALW2dm2gGX7",
+    "photo_url": "https://scontent.fcgk25-2.fna.fbcdn.net/v/t39.30808-6/277746972_142166694988947_6976857835792139_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1361&ctp=s2048x1361&_nc_cat=103&ccb=1-7&_nc_sid=cc71e4&_nc_eui2=AeF-ZPP0An93mvGpoBvlQl3dcZrMXHBqjPxxmsxccGqM_O7vfkplHiTIA2hEaHkgBwxVqYQr-rofWQ_wBHH9EI1m&_nc_ohc=ClxBUA3B0McQ7kNvwFlNzqx&_nc_oc=AdpIsUa-PiW4EkHsJtoJEoDY4wjTw_6Z0IXt1aNLZWPEIi_RAM4wxlJ4YA74dpz3xEE&_nc_zt=23&_nc_ht=scontent.fcgk25-2.fna&_nc_gid=b9YRA2HIv3b1CWFPJslRMg&_nc_ss=7b2a8&oh=00_AQAOT_nHO-tRUXY_0xHe6cwZKJwMKO6FcgJTxswOrB9Rvw&oe=6A5386E0",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 24,
+        "positif": 24,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "pemandangan": {
+        "frekuensi": 21,
+        "positif": 21,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "akses jalan": {
+        "frekuensi": 18,
+        "positif": 18,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "fasilitas": {
+        "frekuensi": 15,
+        "positif": 15,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "kebersihan": {
+        "frekuensi": 3,
+        "positif": 3,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "keamanan": {
+        "frekuensi": 15,
+        "positif": 15,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "harga": {
+        "frekuensi": 6,
+        "positif": 6,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "kapasitas": {
+        "frekuensi": 12,
+        "positif": 12,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      }
+    },
+    "teks_profil": "Campgrounds Mbalong Sepakung di Kabupaten Semarang. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas.",
+    "whatsapp": "",
+    "website": ""
+  },
+  {
+    "nama_tempat": "Ekowisata Kali Talang",
+    "lokasi": "Klaten",
+    "rating_rata2": 4.7226,
+    "jumlah_ulasan": 155,
+    "gmaps_link": "https://maps.app.goo.gl/TAG7NSrqQFBr57jH6",
+    "photo_url": "https://blog.pigijo.com/wp-content/uploads/2023/01/Aktivitas-Wisata-di-Ekowisata-Kali-Talang.jpg",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 51,
+        "positif": 51,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "pemandangan": {
+        "frekuensi": 102,
+        "positif": 98,
+        "negatif": 4,
+        "netral": 0,
+        "skor": 0.9608
+      },
+      "akses jalan": {
+        "frekuensi": 69,
+        "positif": 66,
+        "negatif": 3,
+        "netral": 0,
+        "skor": 0.9565
+      },
+      "fasilitas": {
+        "frekuensi": 42,
+        "positif": 38,
+        "negatif": 4,
+        "netral": 0,
+        "skor": 0.9048
+      },
+      "kebersihan": {
+        "frekuensi": 16,
+        "positif": 16,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "keamanan": {
+        "frekuensi": 40,
+        "positif": 38,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.95
+      },
+      "harga": {
+        "frekuensi": 37,
+        "positif": 33,
+        "negatif": 4,
+        "netral": 0,
+        "skor": 0.8919
+      },
+      "kapasitas": {
+        "frekuensi": 18,
+        "positif": 18,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      }
+    },
+    "teks_profil": "Ekowisata Kali Talang di Klaten. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas."
+  },
+  {
+    "nama_tempat": "Gunung Cilik Kaliurip",
+    "lokasi": "Wonosobo",
+    "rating_rata2": 4.627,
+    "jumlah_ulasan": 252,
+    "gmaps_link": "https://maps.app.goo.gl/U2mzugUhEnECwfLAA",
+    "photo_url": "https://res.cloudinary.com/camping-ground/image/upload/v1772052809/Screenshot_20240426_231204_Instagram_3993144334_86a7ecb438.webp",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 48,
+        "positif": 45,
+        "negatif": 3,
+        "netral": 0,
+        "skor": 0.9375
+      },
+      "pemandangan": {
+        "frekuensi": 191,
+        "positif": 178,
+        "negatif": 12,
+        "netral": 1,
+        "skor": 0.9368
+      },
+      "akses jalan": {
+        "frekuensi": 142,
+        "positif": 132,
+        "negatif": 9,
+        "netral": 1,
+        "skor": 0.9362
+      },
+      "fasilitas": {
+        "frekuensi": 85,
+        "positif": 80,
+        "negatif": 5,
+        "netral": 0,
+        "skor": 0.9412
+      },
+      "kebersihan": {
+        "frekuensi": 20,
+        "positif": 18,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.9
+      },
+      "keamanan": {
+        "frekuensi": 30,
+        "positif": 30,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "harga": {
+        "frekuensi": 51,
+        "positif": 48,
+        "negatif": 3,
+        "netral": 0,
+        "skor": 0.9412
+      },
+      "kapasitas": {
+        "frekuensi": 31,
+        "positif": 30,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9677
+      }
+    },
+    "teks_profil": "Gunung Cilik Kaliurip di Wonosobo. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas.",
+    "whatsapp": "",
+    "website": ""
+  },
+  {
+    "nama_tempat": "Telaga Dringo",
+    "lokasi": "Banjarnegara",
+    "rating_rata2": 4.5625,
+    "jumlah_ulasan": 32,
+    "gmaps_link": "https://maps.app.goo.gl/LydXFga2U725Ken26",
+    "photo_url": "https://magelangekspres.disway.id/upload/cc8cdf6f88c796625c8a045c48d9814d.jpeg",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 15,
+        "positif": 14,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9333
+      },
+      "pemandangan": {
+        "frekuensi": 25,
+        "positif": 22,
+        "negatif": 2,
+        "netral": 1,
+        "skor": 0.9167
+      },
+      "akses jalan": {
+        "frekuensi": 17,
+        "positif": 14,
+        "negatif": 2,
+        "netral": 1,
+        "skor": 0.875
+      },
+      "fasilitas": {
+        "frekuensi": 11,
+        "positif": 9,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.8182
+      },
+      "kebersihan": {
+        "frekuensi": 4,
+        "positif": 3,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.75
+      },
+      "keamanan": {
+        "frekuensi": 5,
+        "positif": 4,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.8
+      },
+      "harga": {
+        "frekuensi": 12,
+        "positif": 10,
+        "negatif": 1,
+        "netral": 1,
+        "skor": 0.9091
+      },
+      "kapasitas": {
+        "frekuensi": 5,
+        "positif": 3,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.6
+      }
+    },
+    "teks_profil": "Telaga Dringo di Banjarnegara. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area terbatas."
+  },
+  {
+    "nama_tempat": "Bukit Skoter",
+    "lokasi": "Banjarnegara",
+    "rating_rata2": 4.5286,
+    "jumlah_ulasan": 227,
+    "gmaps_link": "https://maps.app.goo.gl/taM8jPpWrsPD5iTw9",
+    "photo_url": "https://awsimages.detik.net.id/community/media/visual/2024/08/05/camping-di-wisata-bukit-scooter-dieng.jpeg?w=800",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 64,
+        "positif": 60,
+        "negatif": 4,
+        "netral": 0,
+        "skor": 0.9375
+      },
+      "pemandangan": {
+        "frekuensi": 185,
+        "positif": 174,
+        "negatif": 11,
+        "netral": 0,
+        "skor": 0.9405
+      },
+      "akses jalan": {
+        "frekuensi": 94,
+        "positif": 82,
+        "negatif": 11,
+        "netral": 1,
+        "skor": 0.8817
+      },
+      "fasilitas": {
+        "frekuensi": 78,
+        "positif": 68,
+        "negatif": 10,
+        "netral": 0,
+        "skor": 0.8718
+      },
+      "kebersihan": {
+        "frekuensi": 18,
+        "positif": 15,
+        "negatif": 3,
+        "netral": 0,
+        "skor": 0.8333
+      },
+      "keamanan": {
+        "frekuensi": 34,
+        "positif": 32,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.9412
+      },
+      "harga": {
+        "frekuensi": 54,
+        "positif": 45,
+        "negatif": 9,
+        "netral": 0,
+        "skor": 0.8333
+      },
+      "kapasitas": {
+        "frekuensi": 53,
+        "positif": 47,
+        "negatif": 6,
+        "netral": 0,
+        "skor": 0.8868
+      }
+    },
+    "teks_profil": "Bukit Skoter di Banjarnegara. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas.",
+    "whatsapp": "",
+    "website": ""
+  },
+  {
+    "nama_tempat": "Ledok Sambi Ecopark",
+    "lokasi": "Sleman",
+    "rating_rata2": 4.5224,
+    "jumlah_ulasan": 134,
+    "gmaps_link": "https://maps.app.goo.gl/aq16BDawr1S4HKT58",
+    "photo_url": "https://asset.kompas.com/crops/f0YKaHby3_RUheIfdhYwLzp9ZkM=/0x375:2832x2263/750x500/data/photo/2020/12/16/5fd96dab63fa0.jpg",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 48,
+        "positif": 47,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9792
+      },
+      "pemandangan": {
+        "frekuensi": 33,
+        "positif": 29,
+        "negatif": 3,
+        "netral": 1,
+        "skor": 0.9062
+      },
+      "akses jalan": {
+        "frekuensi": 29,
+        "positif": 28,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9655
+      },
+      "fasilitas": {
+        "frekuensi": 71,
+        "positif": 66,
+        "negatif": 5,
+        "netral": 0,
+        "skor": 0.9296
+      },
+      "kebersihan": {
+        "frekuensi": 23,
+        "positif": 22,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9565
+      },
+      "keamanan": {
+        "frekuensi": 33,
+        "positif": 32,
+        "negatif": 0,
+        "netral": 1,
+        "skor": 1.0
+      },
+      "harga": {
+        "frekuensi": 51,
+        "positif": 51,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "kapasitas": {
+        "frekuensi": 22,
+        "positif": 22,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      }
+    },
+    "teks_profil": "Ledok Sambi Ecopark di Sleman. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas."
+  },
+  {
+    "nama_tempat": "Embung Bansari",
+    "lokasi": "Temanggung",
+    "rating_rata2": 4.4636,
+    "jumlah_ulasan": 110,
+    "gmaps_link": "https://maps.app.goo.gl/biz4mHHXRL6Spne5A",
+    "photo_url": "https://magelangekspres.disway.id/upload/118ba2f0b40fe9ddfcbe0552caa2306d.jpeg",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 37,
+        "positif": 34,
+        "negatif": 1,
+        "netral": 2,
+        "skor": 0.9714
+      },
+      "pemandangan": {
+        "frekuensi": 72,
+        "positif": 64,
+        "negatif": 5,
+        "netral": 3,
+        "skor": 0.9275
+      },
+      "akses jalan": {
+        "frekuensi": 46,
+        "positif": 39,
+        "negatif": 4,
+        "netral": 3,
+        "skor": 0.907
+      },
+      "fasilitas": {
+        "frekuensi": 49,
+        "positif": 39,
+        "negatif": 7,
+        "netral": 3,
+        "skor": 0.8478
+      },
+      "kebersihan": {
+        "frekuensi": 26,
+        "positif": 22,
+        "negatif": 3,
+        "netral": 1,
+        "skor": 0.88
+      },
+      "keamanan": {
+        "frekuensi": 22,
+        "positif": 21,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9545
+      },
+      "harga": {
+        "frekuensi": 27,
+        "positif": 24,
+        "negatif": 3,
+        "netral": 0,
+        "skor": 0.8889
+      },
+      "kapasitas": {
+        "frekuensi": 20,
+        "positif": 16,
+        "negatif": 2,
+        "netral": 2,
+        "skor": 0.8889
+      }
+    },
+    "teks_profil": "Embung Bansari di Temanggung. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas.",
+    "whatsapp": "",
+    "website": ""
+  },
+  {
+    "nama_tempat": "Embung Mbalong",
+    "lokasi": "Semarang",
+    "rating_rata2": 4.2941,
+    "jumlah_ulasan": 17,
+    "gmaps_link": "https://maps.app.goo.gl/VY2fEfSaCcYUZj5b6",
+    "photo_url": "https://brisik.id/SQjfR1f/embung-mbalong.jpg",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 7,
+        "positif": 6,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.8571
+      },
+      "pemandangan": {
+        "frekuensi": 10,
+        "positif": 9,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9
+      },
+      "akses jalan": {
+        "frekuensi": 13,
+        "positif": 11,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.8462
+      },
+      "fasilitas": {
+        "frekuensi": 6,
+        "positif": 5,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.8333
+      },
+      "kebersihan": {
+        "frekuensi": 7,
+        "positif": 5,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.7143
+      },
+      "keamanan": {
+        "frekuensi": 4,
+        "positif": 4,
+        "negatif": 0,
+        "netral": 0,
+        "skor": 1.0
+      },
+      "harga": {
+        "frekuensi": 4,
+        "positif": 3,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.75
+      },
+      "kapasitas": {
+        "frekuensi": 4,
+        "positif": 3,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.75
+      }
+    },
+    "teks_profil": "Embung Mbalong di Semarang. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas.",
+    "whatsapp": "",
+    "website": ""
+  },
+  {
+    "nama_tempat": "Pinusan Nglimut",
+    "lokasi": "Kendal",
+    "rating_rata2": 4.1461,
+    "jumlah_ulasan": 178,
+    "gmaps_link": "https://maps.app.goo.gl/FG9Z3dJT9RhTDA9S7",
+    "photo_url": "https://i.ytimg.com/vi/1xVtD3Scmac/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCRsSpBwh2GfpEG89RF5ZmkH_8IbA",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 90,
+        "positif": 85,
+        "negatif": 4,
+        "netral": 1,
+        "skor": 0.9551
+      },
+      "pemandangan": {
+        "frekuensi": 39,
+        "positif": 35,
+        "negatif": 3,
+        "netral": 1,
+        "skor": 0.9211
+      },
+      "akses jalan": {
+        "frekuensi": 40,
+        "positif": 35,
+        "negatif": 5,
+        "netral": 0,
+        "skor": 0.875
+      },
+      "fasilitas": {
+        "frekuensi": 70,
+        "positif": 64,
+        "negatif": 5,
+        "netral": 1,
+        "skor": 0.9275
+      },
+      "kebersihan": {
+        "frekuensi": 41,
+        "positif": 39,
+        "negatif": 2,
+        "netral": 0,
+        "skor": 0.9512
+      },
+      "keamanan": {
+        "frekuensi": 47,
+        "positif": 46,
+        "negatif": 1,
+        "netral": 0,
+        "skor": 0.9787
+      },
+      "harga": {
+        "frekuensi": 48,
+        "positif": 45,
+        "negatif": 3,
+        "netral": 0,
+        "skor": 0.9375
+      },
+      "kapasitas": {
+        "frekuensi": 29,
+        "positif": 25,
+        "negatif": 2,
+        "netral": 2,
+        "skor": 0.9259
+      }
+    },
+    "teks_profil": "Pinusan Nglimut di Kendal. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas."
+  },
+  {
+    "nama_tempat": "Pinusia Park",
+    "lokasi": "Semarang",
+    "rating_rata2": 4.0032,
+    "jumlah_ulasan": 623,
+    "gmaps_link": "https://maps.app.goo.gl/vzCdYQuvtz5BCRK4A",
+    "photo_url": "https://joglosemar.id/wp-content/uploads/2025/05/pinusia-park-ungaran.jpg",
+    "facilities": [],
+    "price_items": [],
+    "aspek_profil": {
+      "suasana": {
+        "frekuensi": 286,
+        "positif": 261,
+        "negatif": 20,
+        "netral": 5,
+        "skor": 0.9288
+      },
+      "pemandangan": {
+        "frekuensi": 236,
+        "positif": 197,
+        "negatif": 32,
+        "netral": 7,
+        "skor": 0.8603
+      },
+      "akses jalan": {
+        "frekuensi": 148,
+        "positif": 122,
+        "negatif": 21,
+        "netral": 5,
+        "skor": 0.8531
+      },
+      "fasilitas": {
+        "frekuensi": 194,
+        "positif": 159,
+        "negatif": 30,
+        "netral": 5,
+        "skor": 0.8413
+      },
+      "kebersihan": {
+        "frekuensi": 120,
+        "positif": 111,
+        "negatif": 8,
+        "netral": 1,
+        "skor": 0.9328
+      },
+      "keamanan": {
+        "frekuensi": 161,
+        "positif": 152,
+        "negatif": 8,
+        "netral": 1,
+        "skor": 0.95
+      },
+      "harga": {
+        "frekuensi": 257,
+        "positif": 190,
+        "negatif": 58,
+        "netral": 9,
+        "skor": 0.7661
+      },
+      "kapasitas": {
+        "frekuensi": 175,
+        "positif": 160,
+        "negatif": 9,
+        "netral": 6,
+        "skor": 0.9467
+      }
+    },
+    "teks_profil": "Pinusia Park di Semarang. Suasana tenang dan nyaman. Pemandangan sangat indah. Akses jalan mudah dijangkau. Fasilitas cukup lengkap. Kebersihan terjaga. Keamanan aman. Harga terjangkau. Kapasitas area luas.",
+    "whatsapp": "",
+    "website": ""
+  }
+]

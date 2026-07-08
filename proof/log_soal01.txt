@@ -1,0 +1,206 @@
+﻿======================================================================
+  SOAL 01 ΓÇö Analisis Masalah, Domain Data & Rancangan Sistem
+  Project: Kemah Finder (UAS NLP)
+======================================================================
+
+ΓöÇΓöÇ [1A] LATAR BELAKANG & ANALISIS MASALAH ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+PERMASALAHAN UTAMA:
+  Calon wisatawan yang ingin berkemah di Jawa Tengah & DIY menghadapi kesulitan
+  dalam menemukan lokasi perkemahan yang sesuai dengan preferensi spesifik mereka.
+  Informasi yang tersebar di Google Maps tidak terstruktur dan sulit difilter
+  berdasarkan aspek-aspek penting seperti suasana, fasilitas, akses jalan, dll.
+
+SOLUSI YANG DIUSULKAN:
+  Sistem Rekomendasi "Kemah Finder" berbasis NLP yang mampu:
+  1. Memahami query bahasa alami pengguna (SBERT semantic search)
+  2. Menganalisis sentimen per aspek (ABSA) dari ribuan ulasan pengunjung
+  3. Mendeteksi entitas lokasi, fasilitas, harga dalam teks (NER)
+  4. Menampilkan rekomendasi terstruktur melalui web app modern
+
+CAKUPAN DOMAIN:
+  ΓÇó Wilayah    : Jawa Tengah & DIY (8 kabupaten/kota)
+  ΓÇó Tipe Tempat: Gunung, Bukit, Telaga, Pantai, Hutan (bisa berkemah)
+  ΓÇó Data       : Ulasan Google Maps berbahasa Indonesia
+
+
+ΓöÇΓöÇ [2A] OVERVIEW DATASET ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  File       : corpus_master.csv
+  Total baris: 3,011
+  Total kolom: 29
+
+  Kolom tersedia:
+    ΓÇó place_id                       (0.0% null)
+    ΓÇó nama_tempat                    (0.0% null)
+    ΓÇó kategori                       (100.0% null)
+    ΓÇó alamat                         (0.0% null)
+    ΓÇó kabupaten                      (0.0% null)
+    ΓÇó provinsi                       (100.0% null)
+    ΓÇó latitude                       (0.0% null)
+    ΓÇó longitude                      (0.0% null)
+    ΓÇó status_tempat                  (0.0% null)
+    ΓÇó alasan_status                  (100.0% null)
+    ΓÇó rating_total_tempat            (0.0% null)
+    ΓÇó total_ulasan_tempat            (100.0% null)
+    ΓÇó foto_tempat                    (1.2% null)
+    ΓÇó teks_mentah                    (0.0% null)
+    ΓÇó bahasa                         (0.0% null)
+    ΓÇó judul_ulasan                   (100.0% null)
+    ΓÇó rating_ulasan                  (0.0% null)
+    ΓÇó tanggal_publikasi              (0.0% null)
+    ΓÇó likes_count                    (0.0% null)
+    ΓÇó is_local_guide                 (0.0% null)
+    ΓÇó reviewer_total_reviews         (1.3% null)
+    ΓÇó foto_ulasan                    (0.0% null)
+    ΓÇó harga_items                    (100.0% null)
+    ΓÇó fasilitas                      (100.0% null)
+    ΓÇó gmaps_link                     (0.0% null)
+    ΓÇó waktu_buka                     (6.3% null)
+    ΓÇó scraped_at                     (0.0% null)
+    ΓÇó teks_bersih                    (100.0% null)
+    ΓÇó teks_asli                      (100.0% null)
+
+ΓöÇΓöÇ [2B] STATISTIK TEMPAT & ULASAN ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Jumlah tempat unik   : 10
+  Jumlah kabupaten/kota: 8
+  Rata-rata ulasan/tempat: 301.1
+  Rata-rata rating     : 4.48
+  Distribusi rating:
+    5Γÿà  ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê  (2,207)
+    4Γÿà  ΓûêΓûêΓûêΓûêΓûê  (444)
+    3Γÿà  Γûê  (129)
+    2Γÿà    (57)
+    1Γÿà  ΓûêΓûê  (174)
+
+ΓöÇΓöÇ [2C] DISTRIBUSI ULASAN PER KABUPATEN ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Semarang                  ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (899)
+  Banjarnegara              ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (484)
+  Wonosobo                  ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (423)
+  Kendal                    ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (363)
+  Klaten                    ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (269)
+  Temanggung                ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (245)
+  Sleman                    ΓûêΓûêΓûêΓûêΓûêΓûêΓûê (223)
+  Kabupaten Semarang        ΓûêΓûêΓûê (105)
+
+ΓöÇΓöÇ [2D] DISTRIBUSI PANJANG ULASAN (KATA) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Min  : 1 kata
+  Max  : 527 kata
+  Mean : 25.4 kata
+  Med  : 13.0 kata
+
+ΓöÇΓöÇ [2E] METADATA TEMPAT (info_tempat.csv) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Total metadata : 54 tempat
+  Kolom tersedia :
+    ΓÇó Nama_Tempat
+    ΓÇó Photo_URL
+    ΓÇó Gmaps_Link
+    ΓÇó Waktu_Buka
+    ΓÇó Price_Items
+    ΓÇó Facilities
+
+ΓöÇΓöÇ [3A] ARSITEKTUR SISTEM (TEXT DIAGRAM) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé                     KEMAH FINDER ARCHITECTURE                   Γöé
+Γöé                                                                 Γöé
+Γöé   USER BROWSER                                                  Γöé
+Γöé   ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ                  Γöé
+Γöé   Γöé         Frontend (Next.js 14)           Γöé                  Γöé
+Γöé   Γöé  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ Γöé                  Γöé
+Γöé   Γöé  Γöé /        Γöé  Γöé/results Γöé  Γöé /absa  Γöé Γöé                  Γöé
+Γöé   Γöé  Γöé (Search) Γöé  Γöé(Hasil)  Γöé  Γöé(ABSA)  Γöé Γöé                  Γöé
+Γöé   Γöé  ΓööΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ  ΓööΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÿ  ΓööΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÿ Γöé                  Γöé
+Γöé   ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöéΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöéΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöéΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ                  Γöé
+Γöé            Γöé HTTP/REST   Γöé           Γöé                          Γöé
+Γöé   ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓû╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓû╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓû╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ                  Γöé
+Γöé   Γöé         Backend (FastAPI)               Γöé                  Γöé
+Γöé   Γöé  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ  Γöé                  Γöé
+Γöé   Γöé  Γöé /recommend Γöé  Γöé /absa/predict    Γöé  Γöé                  Γöé
+Γöé   Γöé  Γöé /places    Γöé  Γöé /absa/analyze    Γöé  Γöé                  Γöé
+Γöé   Γöé  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ  Γöé                  Γöé
+Γöé   ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöéΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöéΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ                  Γöé
+Γöé              Γöé                Γöé                                 Γöé
+Γöé   ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓû╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓû╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ                    Γöé
+Γöé   Γöé   ML Pipeline   Γöé  Γöé  ABSA Pipeline  Γöé                    Γöé
+Γöé   Γöé  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ  Γöé  Γöé  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ  Γöé                    Γöé
+Γöé   Γöé  Γöé   SBERT   Γöé  Γöé  Γöé  Γöé  TF-IDF   Γöé  Γöé                    Γöé
+Γöé   Γöé  Γöé (Embed)   Γöé  Γöé  Γöé  Γöé + LogisticΓöé  Γöé                    Γöé
+Γöé   Γöé  Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ  Γöé  Γöé  Γöé RegressionΓöé  Γöé                    Γöé
+Γöé   Γöé  Γöé   FAISS   Γöé  Γöé  Γöé  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ  Γöé                    Γöé
+Γöé   Γöé  Γöé (Search)  Γöé  Γöé  Γöé  absa_pipeline  Γöé                    Γöé
+Γöé   Γöé  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ  Γöé  Γöé  .joblib        Γöé                    Γöé
+Γöé   ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ                    Γöé
+Γöé              Γöé                                                  Γöé
+Γöé   ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓû╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ                  Γöé
+Γöé   Γöé              DATA LAYER                 Γöé                  Γöé
+Γöé   Γöé  corpus_master.csv ΓåÆ reviews_clean.csv  Γöé                  Γöé
+Γöé   Γöé  reviews_tagged.csv ΓåÆ place_profiles    Γöé                  Γöé
+Γöé   Γöé  FAISS index (embeddings/)              Γöé                  Γöé
+Γöé   ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ                  Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+
+ΓöÇΓöÇ [3B] DATA PIPELINE ML ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  RAW DATA (Google Maps Scraping)
+       Γöé
+       Γû╝
+  [STEP 1] Preprocessing (src/preprocessing.py)
+    ΓÇó Cleaning: emoji, URL, encoding fix
+    ΓÇó Filter: ulasan < 10 kata dibuang
+    ΓÇó Normalisasi: slang ΓåÆ baku, casefolding
+    ΓÇó Output: reviews_clean.csv (5.729 ulasan)
+       Γöé
+       Γû╝
+  [STEP 2] ABSA Tagging (src/cps_prompt1.py + cps_prompt2.py)
+    ΓÇó LLM (Qwen2.5:3b via Ollama) per ulasan
+    ΓÇó Label: aspek_relevan + sentimen (positif/negatif/netral)
+    ΓÇó Output: reviews_tagged.csv (17.163 pasangan)
+       Γöé
+       Γû╝
+  [STEP 3] Profile Building (src/profile_builder.py)
+    ΓÇó Agregasi skor sentimen per aspek per tempat
+    ΓÇó Output: place_profiles.json (54 profil tempat)
+       Γöé
+       Γû╝
+  [STEP 4] Embedding (src/embedder.py)
+    ΓÇó SBERT: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    ΓÇó Index FAISS (IndexFlatIP) untuk semantic search
+    ΓÇó Output: data/embeddings/ (index.faiss, embeddings.npy, metadata.json)
+       Γöé
+       Γû╝
+  [STEP 5] Retrieval (src/retriever.py)
+    ΓÇó Encode query ΓåÆ FAISS similarity search
+    ΓÇó Post-filter berdasarkan skor aspek
+    ΓÇó Re-rank: skor SBERT ├ù skor aspek sentimen
+
+
+ΓöÇΓöÇ [3C] PEMETAAN MATERI NLP ΓåÆ FITUR SISTEM ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  No  Materi NLP                   Klaster      Implementasi                               File
+  --------------------------------------------------------------------------------------------------------------
+  1   Preprocessing Teks           Klaster A    Cleaning, normalisasi, tokenisasi ulasan G src/preprocessing.py
+  2   Regex & FSA                  Klaster A    Ekstraksi aspek, validasi harga, deteksi e src/preprocessing.py
+  3   Representasi Teks (TF-IDF)   Klaster B    Fitur teks ABSA: TF-IDF (8k feat, bigram,  notebooks/soal03_*.py
+  4   Cosine Similarity            Klaster D    FAISS IndexFlatIP (cosine) untuk semantic  src/retriever.py
+  5   SBERT / Word Embedding       Klaster B    Encode query & ulasan menjadi dense vector src/embedder.py
+  6   ABSA & Klasifikasi           Klaster C    LogReg+TF-IDF+One-Hot, 3 kelas, class_weig notebooks/soal03_*.py
+  7   NER & BIO Tagging            Klaster C    Deteksi entitas LOC/PROD/PRICE pada teks u src/ner_entity_extractor.py
+  8   POS Tagging / HMM            Klaster C    Konsep POS tagging untuk NER berbasis sequ notebooks/soal04_*.py
+  9   Edit Distance                Klaster D    Koreksi typo pada query pengguna sebelum e notebooks/soal02_*.py
+  10  Information Retrieval        Klaster D    Sistem retrieval end-to-end: query ΓåÆ embed src/retriever.py
+
+  Total materi NLP terpetakan: 10 (memenuhi syarat ΓëÑ 6)
+
+ΓöÇΓöÇ [4A] MEMBUAT VISUALISASI DISTRIBUSI DATA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Visualisasi disimpan: fig0_distribusi_data.png
+
+======================================================================
+  RINGKASAN SOAL 01
+======================================================================
+
+  Γ£ô Dataset       : 3,011 ulasan, 10 tempat kemah
+  Γ£ô Wilayah       : 8 kabupaten/kota (Jawa Tengah & DIY)
+  Γ£ô Arsitektur    : Client-Server (Next.js + FastAPI + FAISS + SBERT)
+  Γ£ô Materi NLP    : 10 materi dipetakan ke fitur sistem
+  Γ£ô Data Pipeline : 5 langkah (Preprocessing ΓåÆ Tagging ΓåÆ Profile ΓåÆ Embed ΓåÆ Retrieve)
+

@@ -1,0 +1,128 @@
+{
+  "version": "1.0",
+  "domain": "Wisata Perkemahan Jawa Tengah & DIY",
+  "description": "Skema entitas NER untuk sistem Kemah Finder. Setiap entitas dikodekan dengan format BIO (Beginning-Inside-Outside) pada level token.",
+  "entities": {
+    "LOC": {
+      "description": "Nama lokasi / tempat kemah spesifik. Mencakup nama gunung, bukit, telaga, pantai, dan nama tempat perkemahan.",
+      "examples": [
+        "Gunung Merbabu",
+        "Telaga Dringo",
+        "Bukit Sikunir",
+        "Gunung Prau",
+        "Pantai Watu Karung",
+        "Camping Ground Taruna Jaya"
+      ],
+      "patterns": [
+        "Gunung [Nama]",
+        "Bukit [Nama]",
+        "Telaga [Nama]",
+        "Pantai [Nama]",
+        "Embung [Nama]",
+        "[Nama] Camp",
+        "[Nama] Basecamp"
+      ]
+    },
+    "ORG": {
+      "description": "Nama organisasi pengelola, komunitas pendaki, atau lembaga terkait tempat kemah.",
+      "examples": [
+        "TNGM",
+        "Balai Taman Nasional",
+        "Komunitas Pendaki",
+        "Perhutani",
+        "BPBD"
+      ],
+      "patterns": [
+        "Balai [...]",
+        "TNGM",
+        "Perhutani",
+        "Komunitas [...]"
+      ]
+    },
+    "PROD": {
+      "description": "Nama produk, fasilitas, atau layanan spesifik di tempat kemah.",
+      "examples": [
+        "tenda dome",
+        "hammock",
+        "sleeping bag",
+        "kompor lapangan",
+        "matras",
+        "fly sheet",
+        "headlamp",
+        "nesting"
+      ],
+      "patterns": [
+        "tenda [jenis]",
+        "kompor [jenis]",
+        "[nama] portable"
+      ]
+    },
+    "PRICE": {
+      "description": "Entitas harga atau biaya tiket masuk. Mencakup angka dengan satuan Rupiah.",
+      "examples": [
+        "Rp 25.000",
+        "25rb",
+        "50 ribu",
+        "15.000 per orang",
+        "gratis",
+        "free"
+      ],
+      "patterns": [
+        "Rp [angka]",
+        "[angka]rb",
+        "[angka] ribu",
+        "[angka].000"
+      ]
+    },
+    "TIME": {
+      "description": "Entitas waktu, tanggal, atau durasi perjalanan.",
+      "examples": [
+        "2 jam",
+        "3 hari 2 malam",
+        "sabtu malam",
+        "weekend",
+        "januari 2024",
+        "subuh"
+      ],
+      "patterns": [
+        "[N] jam",
+        "[N] hari [N] malam",
+        "bulan [nama]"
+      ]
+    }
+  },
+  "bio_scheme": {
+    "B-LOC": "Beginning token dari entitas Lokasi",
+    "I-LOC": "Inside token dari entitas Lokasi (token ke-2 dst.)",
+    "B-ORG": "Beginning token dari entitas Organisasi",
+    "I-ORG": "Inside token dari entitas Organisasi",
+    "B-PROD": "Beginning token dari entitas Produk/Fasilitas",
+    "I-PROD": "Inside token dari entitas Produk/Fasilitas",
+    "B-PRICE": "Beginning token dari entitas Harga",
+    "I-PRICE": "Inside token dari entitas Harga",
+    "B-TIME": "Beginning token dari entitas Waktu",
+    "I-TIME": "Inside token dari entitas Waktu",
+    "O": "Token di luar entitas mana pun (Outside)"
+  },
+  "annotation_guidelines": [
+    "Gunakan BIO labeling. Token pertama entitas selalu B-*, token lanjutan selalu I-*.",
+    "Entitas LOC mencakup nama tempat lengkap termasuk prefiks (Gunung, Telaga, Bukit, dll).",
+    "PROD hanya untuk benda/peralatan camping yang disebutkan eksplisit.",
+    "PRICE mencakup semua token penyusun harga, termasuk 'Rp', angka, dan satuan (ribu, rb).",
+    "Kalimat yang sama bisa memiliki lebih dari satu entitas dari tipe berbeda.",
+    "Jika tidak ada entitas, semua token berlabel O."
+  ],
+  "statistics": {
+    "total_sentences": 77,
+    "total_tokens": 566,
+    "entity_counts": {
+      "LOC": 67,
+      "TIME": 22,
+      "PRICE": 44,
+      "PROD": 23,
+      "ORG": 18,
+      "ASPECT": 16
+    },
+    "note": "Statistik diisi setelah dataset selesai dibuat"
+  }
+}

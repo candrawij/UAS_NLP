@@ -1,0 +1,394 @@
+﻿=================================================================
+  SOAL 02 ├óΓé¼ΓÇ£ Preprocessing & Similarity (Sistem Kemah NLP1)
+=================================================================
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [0] LOAD DATA ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Total baris       : 3,011
+  Total kolom       : 29
+  Tempat unik       : 10
+  Ulasan dengan teks: 3,011
+  Sampel teks (raw):
+    [0] Baiklah.
+    [1] Tempat camping tp ada jg villanya. Dr sini kita bs lht view desa dibawah. Cantik banget. Bs lht sunr
+    [2] Siang tapi dingin
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [1A] KAMUS NORMALISASI SLANG/TYPO ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Total entri kamus : 61
+  Contoh: "bgt" -> "sangat", "krn" -> "karena"
+  Jumlah stopword   : 79
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [1C] PIPELINE PREPROCESSING ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Pipeline step-by-step:
+  [1] case_folding       -> lowercase
+  [2] remove_urls        -> hapus https://...
+  [3] remove_mentions    -> hapus @user #tag
+  [4] remove_emoji       -> hapus unicode emoji
+  [5] remove_symbols     -> hapus punctuation & simbol
+  [6] normalize_ws       -> spasi berlebih
+  [7] normalize_slang    -> kamus 50+ entri slang/typo
+  [8] tokenize           -> split per spasi
+  [9] stopword_removal   -> 60+ stopword Bahasa Indonesia
+  [10] stemming_simple   -> rule-based prefix/suffix removal
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [2] BEFORE├óΓé¼ΓÇ£AFTER PREPROCESSING ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+                                                                Teks_Asli                                                     Teks_Bersih  Token_Awal  Token_Akhir  Reduksi_%
+   Tempat kemah bagus bgt!! Suasana tnang, pemndangan kece. Recommended!!    tempat camping bagus suasana tnang mandang bagus recommended           9            8       11.1
+Fasliitas kurang lengkap sih, tp akses jalan lmyn mudah. Kamar mandi k... fasilitas kurang lengkap akses jal lumay mudah kamar mand kotor          12           10       16.7
+Camp disini pas bgt utk healing! bgt bgt bgt worth it https://goo.gl/m...                                camping sin pas healing worth it          12            6       50.0
+   Dgn harga yg terjangkau, udah dpt view gunung yg mantap #camping #alam                             harga jangkau dpt view gunung bagus          12            6       50.0
+       @admin Kapasitas terbatas? Gk ada warung, jd bngt susah kalo laper                kapasitas batas tidak warung jd susah kalo laper          11            8       27.3
+    Kemping di sini ga mengecewakan. Yg aq suka suasananya, sejuk & damai                    camping sin tidak cewa suka suasana juk dama          12            8       33.3
+Tempat kemah krg terawat, sampah dimana2. Parkir oke tapi toilenya kot...  tempat camping kurang awat sampah mana2 parkir oke toile kotor          12           10       16.7
+Baru 1x kesini, rame banget tapi pemandangan sunrise-nya mantul! Pasti...      1x sin rame banget mandang sunrise nya bagus past balik lg          12           11        8.3
+
+  Rata-rata reduksi token: 26.7%
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [2B] TRACE STEP-BY-STEP (teks pertama) ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  ASLI         : Tempat kemah bagus bgt!! Suasana tnang, pemndangan kece. Recommended!!
+  1.case_fold  : tempat kemah bagus bgt!! suasana tnang, pemndangan kece. recommended!!
+  2.rem_url    : tempat kemah bagus bgt!! suasana tnang, pemndangan kece. recommended!!
+  3.rem_mention: tempat kemah bagus bgt!! suasana tnang, pemndangan kece. recommended!!
+  4.rem_emoji  : tempat kemah bagus bgt!! suasana tnang, pemndangan kece. recommended!!
+  5.rem_symbol : tempat kemah bagus bgt   suasana tnang  pemndangan kece  recommended  
+  6.norm_ws    : tempat kemah bagus bgt suasana tnang pemndangan kece recommended
+  7.slang_norm : tempat camping bagus sangat suasana tnang pemandangan bagus recommended
+  8+9.tok+stop : ['tempat', 'camping', 'bagus', 'suasana', 'tnang', 'pemandangan', 'bagus', 'recommended']
+  10.stemming  : ['tempat', 'camping', 'bagus', 'suasana', 'tnang', 'mandang', 'bagus', 'recommended']
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [2C] APPLY KE SELURUH CORPUS ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Ulasan sebelum filter : 3,011
+  Ulasan setelah filter : 2,337 (min 4 token)
+  Dihapus               : 674
+
+=================================================================
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [3A] REGEX #1: EKSTRAKSI POLA ASPEK-SENTIMEN ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Hasil ekstraksi aspek-sentimen:
+  Ulasan: "Suasana sangat tenang dan nyaman, pemandangan indah sekali."
+    aspek='suasana' | sentimen='tenang'
+    aspek='pemandangan' | sentimen='indah'
+  Ulasan: "Fasilitas toilet kurang bersih, area parkir cukup luas."
+    aspek='fasilitas' | sentimen='bersih'
+    aspek='area' | sentimen='luas'
+  Ulasan: "Harga tiket sangat terjangkau tapi akses jalan susah banget."
+    aspek='harga' | sentimen='terjangkau'
+    aspek='akses' | sentimen='susah'
+  Ulasan: "Pemandangan gunung bagus, kebersihan area perlu diperhatikan"
+    aspek='pemandangan' | sentimen='bagus'
+  Ulasan: "Keamanan aman, fasilitas lengkap, kapasitas area cukup luas."
+    aspek='keamanan' | sentimen='aman'
+    aspek='fasilitas' | sentimen='luas'
+
+  Total pasangan diekstrak: 9
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [3B] REGEX #2: VALIDASI & EKSTRAKSI HARGA ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Hasil ekstraksi harga:
+  Input : "Tiket masuk Rp 15.000 per orang sangat terjangkau"
+    raw='Rp 15.000' -> Rp 15,000
+  Input : "Harga camping semalam rp25ribu, murah banget!"
+    raw='rp25ribu' -> Rp 25,000
+  Input : "Biaya masuk 20k/orang, parkir motor 3rb"
+    raw='20k/orang' -> Rp 20,000
+    raw='3rb' -> Rp 3,000
+  Input : "Tidak ada biaya tiket, gratis masuk"
+    (tidak ada harga terdeteksi)
+  Input : "Tarif: 50.000/malam sudah termasuk fasilitas"
+    raw='50.000/malam' -> Rp 50,000
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [3C] REGEX #3: DETEKSI KANDIDAT ENTITAS ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Deteksi entitas dari teks:
+  Teks: "Camping di Bukit Teletubbies Dieng sangat recommended."
+    Nama Tempat : ['Camping', 'Bukit Teletubbies Dieng']
+
+  Teks: "Kabupaten Semarang, Jawa Tengah 50664 - akses via Ungaran."
+    Nama Tempat : ['Kabupaten Semarang', 'Jawa Tengah', 'Ungaran']
+    Kabupaten   : ['Semarang']
+
+  Teks: "Koordinat: -7.3512225, 110.4040576 berada di area hutan."
+    Nama Tempat : ['Koordinat']
+    Koordinat   : [('-7.3512225', '110.4040576')]
+
+  Teks: "Bumi Perkemahan Mbalong Sepakung memiliki view yang indah."
+    Nama Tempat : ['Bumi Perkemahan Mbalong Sepakung']
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [3D] REGEX #4: PEMBERSIHAN ENCODING RUSAK ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Pembersihan encoding rusak:
+  RAW   : 'Tempatnya bagus\x80\x99sangat rekomendasi'
+  CLEAN : 'Tempatnya bagussangat rekomendasi'
+
+  RAW   : 'Pemandangannya indah.......... wajib dikunjungi'
+  CLEAN : 'Pemandangannya indah... wajib dikunjungi'
+
+  RAW   : 'OK\x00 suka banget\x1f sama tempatnya'
+  CLEAN : 'OK suka banget sama tempatnya'
+
+=================================================================
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [4] REPRESENTASI TEKS: BoW / N-Gram / TF-IDF ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Jumlah dokumen: 2337
+  Contoh dokumen bersih:
+    "tempat camping villa sin lht view desa bawah cantik banget lht sunrise"
+    "view sin bagus banget pas liat shubuh2 liat rame2 bareng luarga"
+    "akses mobil baik mobil agak besar hat hat"
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [4B] BAG-OF-WORDS (BoW) ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Shape BoW         : (2337, 30)
+  Non-zero          : 9,659
+  Sparsitas         : 86.22%
+  Vocabulary        : ['anak', 'area', 'bagus', 'baik', 'banget', 'bawa', 'buat', 'camping', 'cocok', 'gunung', 'harga', 'jad', 'jal', 'juk', 'kal', 'makan', 'masuk', 'mau', 'minum', 'nya', 'orang', 'parkir', 'pas', 'sih', 'sin', 'tempat', 'tidak', 'tiket', 'view', 'wisata']
+
+  BoW 5 dokumen pertama (15 fitur pertama):
+      anak  area  bagus  baik  banget  bawa  buat  camping  cocok  gunung  harga  jad  jal  juk  kal
+Doc1     0     0      0     0       1     0     1        2      0       0      0    0    0    0    0
+Doc2     0     0      1     0       1     0     0        0      0       0      0    0    0    0    0
+Doc3     0     0      0     1       0     0     0        0      0       0      0    0    0    0    0
+Doc4     0     0      1     0       0     0     0        1      0       0      0    0    0    0    0
+Doc5     0     0      0     0       0     0     0        1      0       0      0    0    0    0    0
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [4C] N-GRAM (Bigram + Trigram) ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Shape Bigram : (2337, 20) | Sparsitas: 96.5%
+  Top 10 Bigram:
+    "tiket masuk" -> frekuensi total: 139
+    "tempat bagus" -> frekuensi total: 130
+    "tidak boleh" -> frekuensi total: 129
+    "bawa makan" -> frekuensi total: 123
+    "cocok buat" -> frekuensi total: 122
+    "boleh bawa" -> frekuensi total: 121
+    "makan minum" -> frekuensi total: 105
+    "tempat wisata" -> frekuensi total: 91
+    "gunung cilik" -> frekuensi total: 82
+    "spot foto" -> frekuensi total: 79
+  Shape Unigram+Bi+Trigram: (2337, 25) | Sparsitas: 85.1%
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [4D] TF-IDF ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Shape TF-IDF : (2337, 50) | Sparsitas: 88.90%
+  Top 20 fitur TF-IDF:
+     1. "tempat                   " mean=0.1241
+     2. "bagus                    " mean=0.0947
+     3. "tidak                    " mean=0.0868
+     4. "buat                     " mean=0.0825
+     5. "sin                      " mean=0.0701
+     6. "view                     " mean=0.0632
+     7. "nya                      " mean=0.0604
+     8. "cocok                    " mean=0.0589
+     9. "banget                   " mean=0.0570
+    10. "camping                  " mean=0.0518
+    11. "juk                      " mean=0.0495
+    12. "masuk                    " mean=0.0481
+    13. "pas                      " mean=0.0472
+    14. "makan                    " mean=0.0465
+    15. "jal                      " mean=0.0455
+    16. "parkir                   " mean=0.0446
+    17. "enak                     " mean=0.0418
+    18. "nyam                     " mean=0.0416
+    19. "jad                      " mean=0.0413
+    20. "gunung                   " mean=0.0410
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [4E] ANALISIS SPARSE REPRESENTATION ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Matriks TF-IDF : 2337 dok x 50 fitur = 116,850 sel
+  Non-zero       : 12,965  (11.10%)
+  Zero (sparse)  : 103,885  (88.90%)
+
+  SPARSE REPRESENTATION ├óΓé¼ΓÇ¥ penjelasan:
+  Tiap dokumen ulasan hanya membahas 5-15 aspek dari 50+ vocab.
+  Sebagian besar sel = 0 karena kata tidak muncul di dokumen tersebut.
+  Implikasi:
+    [+] Memory-efficient: disimpan via scipy.sparse (CSR format)
+    [+] Cosine similarity cocok karena ternormalisasi per-dokumen
+    [+] Naive Bayes dan SVM efisien pada sparse matrix
+    [-] Deep Learning perlu dense embedding -> SBERT dipakai di proyek ini
+
+  Ilustrasi sparse (5 dok x 15 fitur, "."=0 "#"=non-zero):
+  Doc1  [....#.##.......]  nnz=3
+  Doc2  [..#.#..........]  nnz=2
+  Doc3  [...#...........]  nnz=1
+  Doc4  [..#....#.......]  nnz=2
+  Doc5  [.......#.......]  nnz=1
+
+=================================================================
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [5A] MINIMUM EDIT DISTANCE (Levenshtein) ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Typo            Koreksi           MED  Keterangan
+  --------------- --------------- -----  -------------------------
+  fasliitas       fasilitas           2  typo: transposisi huruf
+  pemndangan      pemandangan         1  typo: huruf hilang
+  kbersihan       kebersihan          1  typo: huruf hilang
+  camping         kemping             2  normalisasi variasi
+  tolet           toilet              1  typo: huruf hilang
+  parkr           parkir              1  typo: huruf hilang
+  hraganya        harganya            2  typo: transposisi
+  suasananya      suasana             3  aspek normalisasi (suffix)
+  mantul          bagus               4  slang -> kata baku
+  lmyn            lumayan             3  singkatan: 4 operasi
+
+  Tabel DP untuk 'fasliitas' -> 'fasilitas':
+        #   f   a   s   i   l   i   t   a   s
+  #     0   1   2   3   4   5   6   7   8   9
+  f     1   0   1   2   3   4   5   6   7   8
+  a     2   1   0   1   2   3   4   5   6   7
+  s     3   2   1   0   1   2   3   4   5   6
+  l     4   3   2   1   1   1   2   3   4   5
+  i     5   4   3   2   1   2   1   2   3   4
+  i     6   5   4   3   2   2   2   2   3   4
+  t     7   6   5   4   3   3   3   2   3   4
+  a     8   7   6   5   4   4   4   3   2   3
+  s     9   8   7   6   5   5   5   4   3   2
+  MED('fasliitas', 'fasilitas') = 2
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [5B] SPELL CORRECTION BERBASIS MED ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Kata Salah      Koreksi           MED
+  --------------- --------------- -----
+  fasliitas       fasilitas           2
+  pemndangan      pemandangan         1
+  kbersihan       kebersihan          1
+  kampng          camping             2
+  parkr           parkir              1
+  guung           gunung              1
+  akess           akses               2
+  hraganya        hraganya            4
+
+=================================================================
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [6A] COSINE SIMILARITY (Manual) ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Kalimat A                                   Cosine  Keterangan
+  ------------------------------------------ -------  -------------------------
+  A: "tempat kemah pemandangan indah gunung sejuk"
+  B: "camping alam view gunung dingin nyaman"
+  -> Cosine = 0.1270  [Topik sama: pemandangan gunung]
+
+  A: "fasilitas toilet bersih mushola tersedia parkir lu"
+  B: "toilet bersih mushola dekat parkir motor aman"
+  -> Cosine = 0.4756  [Topik sama: fasilitas]
+
+  A: "harga tiket murah terjangkau worth it budget"
+  B: "biaya masuk mahal tidak sesuai ekspektasi"
+  -> Cosine = 0.0000  [Harga: sentimen berlawanan]
+
+  A: "tempat kemah pemandangan indah gunung sejuk"
+  B: "harga tiket mahal biaya parkir tinggi"
+  -> Cosine = 0.0000  [Topik berbeda: pemandangan vs harga]
+
+  A: "akses jalan sulit menantang ekstrim"
+  B: "jalan rusak tanjakan berbahaya medan susah"
+  -> Cosine = 0.1566  [Topik sama: akses buruk]
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [6B] SIMILARITY ANTAR ULASAN CORPUS ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Similarity matrix 10x10:
+  Bukit Skoter  Telaga Dring  Campgrounds   Pinusan Ngli  Ekowisata Ka  Embung Mbalo  Pinusia Park  Ledok Sambi   Embung Bansa  Gunung Cilik
+  Bukit Skoter       1.000         0.100         0.286         0.079         0.000         0.216         0.100         0.138         0.117         0.108
+  Telaga Dring       0.100         1.000         0.177         0.042         0.000         0.000         0.000         0.091         0.150         0.000
+  Campgrounds        0.286         0.177         1.000         0.089         0.000         0.386         0.000         0.149         0.143         0.000
+  Pinusan Ngli       0.079         0.042         0.089         1.000         0.000         0.000         0.094         0.116         0.042         0.119
+  Ekowisata Ka       0.000         0.000         0.000         0.000         1.000         0.000         0.000         0.000         0.000         0.000
+  Embung Mbalo       0.216         0.000         0.386         0.000         0.000         1.000         0.000         0.297         0.335         0.000
+  Pinusia Park       0.100         0.000         0.000         0.094         0.000         0.000         1.000         0.126         0.245         0.138
+  Ledok Sambi        0.138         0.091         0.149         0.116         0.000         0.297         0.126         1.000         0.310         0.119
+  Embung Bansa       0.117         0.150         0.143         0.042         0.000         0.335         0.245         0.310         1.000         0.268
+  Gunung Cilik       0.108         0.000         0.000         0.119         0.000         0.000         0.138         0.119         0.268         1.000
+
+  Top 5 pasangan paling mirip:
+  Campgrounds Mbalong Sepak <-> Embung Mbalong            cos=0.3861
+  Embung Mbalong            <-> Embung Bansari            cos=0.3354
+  Ledok Sambi Ecopark       <-> Embung Bansari            cos=0.3097
+  Embung Mbalong            <-> Ledok Sambi Ecopark       cos=0.2968
+  Bukit Skoter              <-> Campgrounds Mbalong Sepak cos=0.2858
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [6C] QUERY RETRIEVAL DEMO ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Query: "tempat camping pemandangan gunung sunrise"
+    [1] Gunung Cilik Kaliurip                    sim=0.7792
+    [2] Ekowisata Kali Talang                    sim=0.7792
+    [3] Embung Bansari                           sim=0.7551
+    [4] Pinusan Nglimut                          sim=0.7344
+    [5] Gunung Cilik Kaliurip                    sim=0.7114
+
+  Query: "camping murah fasilitas lengkap toilet bersih"
+    [1] Pinusia Park                             sim=0.8313
+    [2] Ekowisata Kali Talang                    sim=0.7514
+    [3] Embung Bansari                           sim=0.7448
+    [4] Pinusia Park                             sim=0.7399
+    [5] Embung Bansari                           sim=0.7220
+
+  Query: "suasana tenang sepi alam natural healing"
+    [1] Ledok Sambi Ecopark                      sim=1.0000
+    [2] Gunung Cilik Kaliurip                    sim=1.0000
+    [3] Ekowisata Kali Talang                    sim=1.0000
+    [4] Embung Bansari                           sim=1.0000
+    [5] Pinusan Nglimut                          sim=1.0000
+
+=================================================================
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [7] ANALISIS DAMPAK PREPROCESSING ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  Metrik                            Sebelum    Sesudah    Reduksi
+  ------------------------------ ---------- ---------- ----------
+  Rata-rata panjang (token)            31.9       24.1        7.9
+  Median panjang (token)               19.0       15.0
+  Reduksi rata-rata (%)                                     20.5%
+  Dokumen total                        2337       2337
+
+  Distribusi bahasa ulasan:
+  id     1593 ( 68.2%)  ||||||||||||||||||||
+  en      744 ( 31.8%)  |||||||||
+
+  Top 15 kata sebelum preprocessing:
+  ['dan(279)', 'di(152)', 'yang(139)', 'untuk(128)', 'tempat(121)', 'ada(105)', 'yg(93)', 'bisa(82)', 'buat(78)', 'dari(74)', 'juga(73)', 'ke(62)', 'tempatnya(56)', 'bagus(55)', 'ΓÇª(54)']
+
+  Top 15 kata setelah preprocessing:
+  ['tempat(186)', 'tidak(131)', 'bagus(86)', 'buat(85)', 'sin(75)', 'masuk(61)', 'anak(57)', 'nya(56)', 'parkir(53)', 'banget(53)', 'makan(53)', 'bawa(52)', 'cocok(51)', 'pas(49)', 'view(46)']
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [7B] POTENSI KESALAHAN & ANALISIS KUALITAS FITUR ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+
+  DAMPAK POSITIF PREPROCESSING:
+  ├ó┼ôΓÇª Noise reduction : emoji, URL, encoding rusak -> dihapus
+  ├ó┼ôΓÇª Normalisasi     : 'bgt'/'banget' -> satu representasi
+  ├ó┼ôΓÇª Vocab reduction : matriks tidak terlalu sparse
+  ├ó┼ôΓÇª Kualitas TF-IDF : kata domain kemah lebih menonjol
+
+  POTENSI KESALAHAN MODEL:
+  ├ó┼í┬á├»┬╕┬Å  OVER-STEMMING   : 'camping'->'camp', 'parkir'->'park'
+  ├ó┼í┬á├»┬╕┬Å  KAMUS SLANG     : kata baru tidak ter-normalisasi
+  ├ó┼í┬á├»┬╕┬Å  STOPWORD AGRESIF: 'tidak' dihapus -> 'tidak bagus'='bagus' (BUG sentimen!)
+  ├ó┼í┬á├»┬╕┬Å  MULTILINGUAL    : Ulasan bahasa Inggris tidak optimal diproses
+  ├ó┼í┬á├»┬╕┬Å  NEGASI HILANG   : 'kurang bersih' -> 'bersih' (kehilangan konteks)
+  ├ó┼í┬á├»┬╕┬Å  NAMA TEMPAT     : Nama tempat terstemming ('Mbalong' -> 'balong')
+  ├ó┼í┬á├»┬╕┬Å  SPARSE vs DENSE : BoW/TF-IDF sparse; SBERT embedding dense lebih baik
+
+  SOLUSI DI PROYEK INI:
+  ├ó┼ôΓÇª SBERT paraphrase-multilingual-MiniLM-L12-v2 untuk embedding dense
+  ├ó┼ôΓÇª Aspek keyword matching langsung (tidak bergantung stemming)
+  ├ó┼ôΓÇª FAISS IndexFlatIP + L2 normalization untuk cosine exact search
+  ├ó┼ôΓÇª LLM (Qwen3) untuk NLU yang memahami konteks dan negasi
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [8] VISUALISASI ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+  fig1_token_distribution.png saved
+  fig2_sparsity_comparison.png saved
+  fig3_med_heatmap.png saved
+  fig4_cosine_heatmap.png saved
+  fig5_top_tfidf.png saved
+
+=================================================================
+  RINGKASAN EKSPERIMEN SOAL 02
+=================================================================
+  Dataset   : corpus_master.csv -> 2,337 ulasan valid
+  Tempat    : 10 tempat kemah unik
+  Bahasa    : id (1593) + en (744)
+
+  [1] PREPROCESSING ├óΓé¼ΓÇ¥ 10 tahap pipeline
+      Reduksi token rata-rata: 20.5%
+
+  [2] REGEX ├óΓé¼ΓÇ¥ 4 fungsi
+      #1 Ekstraksi aspek-sentimen (named group pattern)
+      #2 Validasi & ekstraksi harga (Rp, ribu, rb, k)
+      #3 Deteksi entitas: nama tempat, kabupaten, koordinat
+      #4 Pembersihan encoding rusak (Latin-1 mojibake)
+
+  [3] REPRESENTASI TEKS
+      BoW     : (2337, 30)    | sparsitas 86.2%
+      Bigram  : (2337, 20)  | sparsitas 96.5%
+      TF-IDF  : (2337, 50)   | sparsitas 88.9%
+
+  [4] MINIMUM EDIT DISTANCE
+      Levenshtein DP O(m*n)
+      'fasliitas'->'fasilitas' (MED=1), 'lmyn'->'lumayan' (MED=4)
+
+  [5] COSINE SIMILARITY
+      Manual (dot/norm) + sklearn validation
+      Proyek utama: SBERT+FAISS Inner Product (cosine setelah L2 norm)
+
+  Output gambar: e:/NLP1/notebooks/
+
+  SELESAI ├óΓé¼ΓÇ¥ SOAL 02 TERJAWAB
+=================================================================

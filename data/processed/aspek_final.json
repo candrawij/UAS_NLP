@@ -1,0 +1,24 @@
+{
+  "aspek": [
+    "suasana",
+    "pemandangan",
+    "akses jalan",
+    "fasilitas",
+    "kebersihan",
+    "keamanan",
+    "harga",
+    "kapasitas"
+  ],
+  "source": "llm",
+  "model": "qwen3:4b",
+  "keterangan": {
+    "suasana": "ketenangan, kenyamanan atmosfer",
+    "pemandangan": "view alam, gunung, bintang, danau",
+    "akses jalan": "kemudahan mencapai lokasi",
+    "fasilitas": "toilet, air, listrik, warung",
+    "kebersihan": "kondisi toilet, area, sampah",
+    "keamanan": "keselamatan, penjagaan",
+    "harga": "keterjangkauan, value for money",
+    "kapasitas": "luas area, kepadatan pengunjung"
+  }
+}

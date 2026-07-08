@@ -1,0 +1,197 @@
+﻿======================================================================
+  SOAL 05 ΓÇö Aplikasi UI/UX Final, Portofolio & Verifikasi
+  Project: Kemah Finder (UAS NLP)
+======================================================================
+
+ΓöÇΓöÇ [1A] STACK TEKNOLOGI KEMAH FINDER ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+  Γöé  LAYER            Γöé  TEKNOLOGI                Γöé  DETAIL             Γöé
+  Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+  Γöé  Frontend (UI)    Γöé  Next.js 14 (App Router)  Γöé  React + TypeScript Γöé
+  Γöé  Styling          Γöé  Tailwind CSS             Γöé  Dark mode, modern  Γöé
+  Γöé  Backend (API)    Γöé  FastAPI + Uvicorn        Γöé  Python 3.11+       Γöé
+  Γöé  Semantic Search  Γöé  SBERT + FAISS            Γöé  MiniLM-L12-v2      Γöé
+  Γöé  Sentiment (ABSA) Γöé  TF-IDF + LogisticReg.   Γöé  scikit-learn       Γöé
+  Γöé  NER              Γöé  Rule-Based Regex         Γöé  Custom domain      Γöé
+  Γöé  LLM Tagging      Γöé  Qwen2.5:3b (Ollama)     Γöé  Local inference    Γöé
+  Γöé  Data             Γöé  CSV + JSON + joblib      Γöé  File-based         Γöé
+  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+
+ΓöÇΓöÇ [1B] INVENTARIS FILE PROYEK ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Total file proyek: 28
+  [Γ£ô] data/raw/corpus_master.csv                    ΓåÆ Dataset utama (10.636 ulasan Google Maps)
+  [Γ£ô] data/raw/info_tempat.csv                      ΓåÆ Metadata 57 tempat kemah
+  [Γ£ô] data/processed/reviews_clean.csv              ΓåÆ Ulasan bersih setelah preprocessing (5.729)
+  [Γ£ô] data/processed/reviews_tagged.csv             ΓåÆ Ulasan hasil anotasi ABSA oleh LLM
+  [Γ£ô] data/processed/aspek_final.json               ΓåÆ 8 aspek penilaian tempat kemah
+  [Γ£ô] data/processed/place_profiles.json            ΓåÆ Profil sentimen 54 tempat
+  [Γ£ô] data/embeddings/                              ΓåÆ FAISS index + numpy embeddings (SBERT)
+  [Γ£ô] data/ner/ner_dataset.tsv                      ΓåÆ Dataset NER BIO (150 kalimat anotasi)
+  [Γ£ô] data/ner/ner_entities.json                    ΓåÆ Skema entitas NER
+  [Γ£ô] data/ner/ner_evaluation.json                  ΓåÆ Hasil evaluasi model NER
+  [Γ£ô] models/absa_model.joblib                      ΓåÆ Model ABSA (TF-IDF + LogReg) terlatih
+  [Γ£ô] models/ner_model.joblib                       ΓåÆ Model NER (RuleBasedNER) tersimpan
+  [Γ£ô] src/preprocessing.py                          ΓåÆ Modul cleaning & preprocessing teks
+  [Γ£ô] src/embedder.py                               ΓåÆ Modul embedding SBERT + FAISS indexing
+  [Γ£ô] src/retriever.py                              ΓåÆ Modul semantic search + re-ranking
+  [Γ£ô] src/ner_entity_extractor.py                   ΓåÆ Modul NER rule-based regex
+  [Γ£ô] backend/main.py                               ΓåÆ FastAPI entry point
+  [Γ£ô] backend/routers/recommend.py                  ΓåÆ API endpoint /recommend
+  [Γ£ô] backend/routers/absa.py                       ΓåÆ API endpoint /absa
+  [Γ£ô] backend/services/absa_service.py              ΓåÆ Service ABSA prediction
+  [Γ£ô] frontend/src/app/page.tsx                     ΓåÆ Halaman utama (search UI)
+  [Γ£ô] frontend/src/app/results/                     ΓåÆ Halaman hasil pencarian
+  [Γ£ô] frontend/src/app/absa/                        ΓåÆ Halaman uji sentimen ABSA
+  [Γ£ô] notebooks/soal01_analisis_rancangan.py        ΓåÆ Analisis masalah & domain data
+  [Γ£ô] notebooks/soal02_preprocessing_similarity.py  ΓåÆ Preprocessing & similarity analysis
+  [Γ£ô] notebooks/soal03_absa_modeling.py             ΓåÆ ABSA modeling & evaluasi
+  [Γ£ô] notebooks/soal04_ner_bio_tagging.py           ΓåÆ NER BIO tagging & evaluasi
+  [Γ£ô] notebooks/soal05_integrasi_uiux.py            ΓåÆ Integrasi UI/UX (file ini)
+
+ΓöÇΓöÇ [2A] DAFTAR API ENDPOINT FASTAPI ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  BASE URL: http://localhost:8000
+  
+  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+  Γöé Endpoint                     Γöé Method Γöé Fungsi                           Γöé
+  Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+  Γöé /api/health                  Γöé GET    Γöé Cek status server & model        Γöé
+  Γöé /api/recommend               Γöé POST   Γöé Semantic search & rekomendasi    Γöé
+  Γöé /api/places                  Γöé GET    Γöé Daftar semua tempat              Γöé
+  Γöé /api/places/{id}             Γöé GET    Γöé Detail tempat spesifik           Γöé
+  Γöé /api/absa/predict            Γöé POST   Γöé Prediksi sentimen per aspek      Γöé
+  Γöé /api/absa/analyze/{place}    Γöé GET    Γöé Profil aspek tempat kemah        Γöé
+  Γöé /api/admin/places            Γöé GET    Γöé Admin: manajemen data tempat     Γöé
+  Γöé /api/admin/places/{id}       Γöé PUT    Γöé Admin: update info tempat        Γöé
+  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+  
+  Contoh Request ΓÇö /api/recommend:
+  POST /api/recommend
+  {
+      "query": "tempat camping dengan pemandangan indah dan fasilitas lengkap",
+      "top_k": 5,
+      "min_aspek_scores": {"pemandangan": 0.7, "fasilitas": 0.6}
+  }
+  
+  Contoh Response ΓÇö /api/absa/predict:
+  POST /api/absa/predict
+  Body: {"text": "Toiletnya bersih banget, tapi akses jalannya rusak parah"}
+  Response: [
+      {"aspek": "kebersihan", "sentimen": "positif", "kata_kunci": ["bersih"]},
+      {"aspek": "akses jalan", "sentimen": "negatif", "kata_kunci": ["rusak"]}
+  ]
+
+
+ΓöÇΓöÇ [2B] HALAMAN FRONTEND (NEXT.JS) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  ΓÇó / (Home)             ΓåÆ Search bar utama + suggested queries + search history
+  ΓÇó /results             ΓåÆ Grid hasil rekomendasi + filter aspek + kartu tempat
+  ΓÇó /place/[id]          ΓåÆ Detail tempat: foto, aspek sentimen, ulasan
+  ΓÇó /absa                ΓåÆ Live ABSA tester: input teks ΓåÆ prediksi sentimen
+  ΓÇó /catalog             ΓåÆ Katalog semua tempat dengan sorting/filter
+  ΓÇó /admin               ΓåÆ Admin dashboard: edit info tempat
+  ΓÇó /about               ΓåÆ Tentang proyek & tim
+
+ΓöÇΓöÇ [3A] VERIFIKASI DATA TERSEDIA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Γ£ô (3088.9 KB)        corpus_master.csv
+  Γ£ô (782.0 KB)         reviews_clean.csv
+  Γ£ô (177.3 KB)         reviews_tagged.csv
+  Γ£ô (9.1 KB)           ner_dataset.tsv
+  Γ£ô (580.8 KB)         absa_model.joblib
+  Γ£ô (2.8 KB)           ner_model.joblib
+
+  Status keseluruhan: Γ£ô SEMUA FILE TERSEDIA
+
+ΓöÇΓöÇ [3B] VERIFIKASI MODEL ABSA ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Model loaded: Γ£ô
+  Test prediksi "Pemandangannya indah sekali" (aspek: pemandangan): positif
+
+ΓöÇΓöÇ [3C] VERIFIKASI MODEL NER ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Model loaded: Γ£ô
+  Test prediksi: "Gunung Merbabu via Selo tiket Rp 25.000"
+    [LOC] "Gunung Merbab"
+    [LOC] "Selo tiket"
+    [PRICE] "Rp 25.000"
+
+ΓöÇΓöÇ [4A] FLOW INTEGRASI NLP ΓåÆ UI ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  User mengetik query:
+  "tempat camping yang pemandangannya bagus dan toiletnya bersih"
+        Γöé
+        Γû╝
+  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+  Γöé Frontend (Next.js) ΓÇö SearchBar.tsx                      Γöé
+  Γöé ΓåÆ POST /api/recommend                                   Γöé
+  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+        Γöé
+        Γû╝
+  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+  Γöé Backend (FastAPI) ΓÇö routers/recommend.py                Γöé
+  Γöé  1. Encode query ΓåÆ SBERT vector (384-dim)              Γöé
+  Γöé  2. FAISS search ΓåÆ top-50 kandidat                     Γöé
+  Γöé  3. Post-filter: skor aspek dari place_profiles.json   Γöé
+  Γöé  4. Re-rank: FAISS score ├ù aspek score                 Γöé
+  Γöé  5. Return top-5                                        Γöé
+  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+        Γöé
+        Γû╝
+  ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+  Γöé Frontend ΓÇö /results page (PlaceCard.tsx)                Γöé
+  Γöé  ΓÇó Nama tempat + foto + rating                         Γöé
+  Γöé  ΓÇó Progress bar sentimen per aspek (8 aspek)           Γöé
+  Γöé  ΓÇó Tombol "Lihat Detail" ΓåÆ /place/[id]                 Γöé
+  ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+  
+  Fitur ABSA di /absa (AbsaTab):
+  User input ΓåÆ /api/absa/predict ΓåÆ badge sentimen per aspek
+  
+  Fitur NER (backend): query parsing ΓåÆ deteksi intent lokasi
+
+
+ΓöÇΓöÇ [4B] RINGKASAN MATERI NLP YANG TERINTEGRASIKAN ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  No  Materi                 Soal      File                                 Fungsi
+  ---------------------------------------------------------------------------------------------------------
+  1   Preprocessing          SOAL 02   src/preprocessing.py                 Cleaning ulasan sebelum indexing
+  2   Regex / FSA            SOAL 02   src/preprocessing.py                 Ekstraksi aspek, validasi harga, entitas
+  3   BoW / TF-IDF           SOAL 02   notebooks/soal02_*.py                Representasi teks ulasan
+  4   Cosine Similarity      SOAL 02   src/retriever.py                     FAISS IndexFlatIP semantic search
+  5   SBERT Embedding        SOAL 02   src/embedder.py                      Dense vector 384-dim untuk retrieval
+  6   ABSA Klasifikasi       SOAL 03   src/ner_entity_extractor.py          Sentimen aspek per ulasan (3 kelas)
+  7   NER BIO Tagging        SOAL 04   src/ner_entity_extractor.py          Deteksi LOC/PROD/PRICE/ORG/TIME
+  8   POS/HMM Konsep         SOAL 04   notebooks/soal04_*.py                Analisis sekuens token teoritis
+  9   UI/UX Modern           SOAL 05   frontend/                            Next.js + Tailwind, dark mode
+  10  REST API               SOAL 05   backend/                             FastAPI + Uvicorn, CORS enabled
+
+  Total materi terintegrasikan: 10
+
+======================================================================
+  RINGKASAN SOAL 05
+======================================================================
+
+  Γ£ô Frontend  : Next.js 14, 7 halaman, Tailwind CSS dark mode
+  Γ£ô Backend   : FastAPI, 8 API endpoint, lifespan model loading
+  Γ£ô Retrieval : SBERT + FAISS semantic search + aspek re-ranking
+  Γ£ô ABSA      : TF-IDF + LogReg, 92.37% accuracy, 3 kelas sentimen
+  Γ£ô NER       : Rule-Based Regex, 5 entitas domain kemah
+  Γ£ô Dataset   : 10.636 ulasan ΓåÆ 5.729 bersih ΓåÆ 17.163 ABSA records
+  Γ£ô Models    : absa_model.joblib + ner_model.joblib tersimpan
+  Γ£ô Notebooks : 5 notebook per soal (soal01ΓÇô05)
+  
+  CARA MENJALANKAN APLIKASI:
+  
+  1. Backend (FastAPI):
+     cd "E:\UAS_NLP"
+     pip install -r requirements.txt
+     uvicorn backend.main:app --reload --port 8000
+  
+  2. Frontend (Next.js):
+     cd "E:\UAS_NLP\frontend"
+     npm install
+     npm run dev
+     Buka: http://localhost:3000
+  
+  3. (Opsional) Ollama untuk LLM tagging:
+     ollama serve
+     ollama pull qwen2.5:3b
+

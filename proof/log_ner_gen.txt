@@ -1,0 +1,12 @@
+﻿Total kalimat anotasi manual: 110
+Statistik entitas:
+  LOC: 107 token
+  ORG: 20 token
+  PRICE: 65 token
+  PROD: 36 token
+  TIME: 39 token
+  Total token: 830
+  Token O (outside): 563 (67.8%)
+
+[OK] Dataset BIO disimpan: E:\UAS_NLP\data\data\ner\ner_dataset.tsv
+     939 baris

@@ -1,0 +1,85 @@
+﻿=================================================================
+  SOAL 03 ├óΓé¼ΓÇ¥ Aspect-Based Sentiment Analysis (ABSA) & Evaluation
+=================================================================
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [1] LOADING AND PREPARING DATA ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+Total reviews in tagged CSV: 344
+Total exploded ABSA records: 872
+Sentiment distribution:
+Sentimen
+positif    793
+negatif     60
+netral      19
+Name: count, dtype: int64
+Aspect distribution:
+Aspek_List
+suasana        158
+pemandangan    142
+fasilitas      140
+akses jalan    117
+keamanan        88
+harga           85
+kebersihan      77
+kapasitas       65
+Name: count, dtype: int64
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [2] TRAIN-TEST SPLIT ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+Training set size : 697 (79.9%)
+Test set size     : 175 (20.1%)
+Training distribution:
+Sentimen
+positif    0.909613
+negatif    0.068867
+netral     0.021521
+Name: proportion, dtype: float64
+Test distribution:
+Sentimen
+positif    0.908571
+negatif    0.068571
+netral     0.022857
+Name: proportion, dtype: float64
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [3] TRAINING MODEL ABSA PIPELINE ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+Fitting model baseline (TF-IDF + Stratified balanced Logistic Regression)...
+Model training completed successfully.
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [4] QUANTITATIVE EVALUATION ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+              precision    recall  f1-score   support
+
+     negatif       1.00      0.92      0.96        12
+      netral       0.67      1.00      0.80         4
+     positif       0.99      0.99      0.99       159
+
+    accuracy                           0.98       175
+   macro avg       0.89      0.97      0.92       175
+weighted avg       0.99      0.98      0.98       175
+
+Accuracy Score  : 0.9829
+Macro F1-Score  : 0.9157 (Precision: 0.8868, Recall: 0.9680)
+Weighted F1-Score: 0.9838 (Precision: 0.9866, Recall: 0.9829)
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [4B] GENERATING CONFUSION MATRIX PLOT ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+Confusion matrix saved as E:\UAS_NLP\notebooks\fig6_confusion_matrix.png
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [5] SAVING MODEL PIPELINE ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+Saved ABSA model pipeline to: E:\UAS_NLP\models\absa_model.joblib
+
+├óΓÇ¥Γé¼├óΓÇ¥Γé¼ [6] ERROR ANALYSIS (5 EXAMPLES) ├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼├óΓÇ¥Γé¼
+Total error samples in test set: 3
+
+Error Example #1:
+  Review Text: "Kopi 0/10 Es krim 10/10 Kentang 7/10 Suasana 8/10 Nunggu makan dn minum 1,5 jam"
+  Aspect     : suasana
+  Actual     : NEGATIF
+  Predicted  : POSITIF
+
+Error Example #2:
+  Review Text: "manajemen : lebih di perjelas lagi aturan antara glamping dan camping. mana fasilitas glamping dan mana fasilitas camping. karena kita cukup terganggu dengan orang sekitar yg tiba tiba ikut nimbrung ambil air di area kita. sudah beberapa kali di ingatkan tapi malah nyolot. sekali lagi ini bukan masalah pelit atau tidak, ini masalah kenyamanan. pengunjung : tolong lah saling menghargai satu sama lain, kita di sini cari tenang malah harus sabar menghadapi tingkah laku kalian. kalau mager angkut air dari bawah mending sewanya yg glamping aja ya."
+  Aspect     : suasana
+  Actual     : POSITIF
+  Predicted  : NETRAL
+
+Error Example #3:
+  Review Text: "manajemen : lebih di perjelas lagi aturan antara glamping dan camping. mana fasilitas glamping dan mana fasilitas camping. karena kita cukup terganggu dengan orang sekitar yg tiba tiba ikut nimbrung ambil air di area kita. sudah beberapa kali di ingatkan tapi malah nyolot. sekali lagi ini bukan masalah pelit atau tidak, ini masalah kenyamanan. pengunjung : tolong lah saling menghargai satu sama lain, kita di sini cari tenang malah harus sabar menghadapi tingkah laku kalian. kalau mager angkut air dari bawah mending sewanya yg glamping aja ya."
+  Aspect     : fasilitas
+  Actual     : POSITIF
+  Predicted  : NETRAL

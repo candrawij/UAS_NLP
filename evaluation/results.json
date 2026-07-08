@@ -1,0 +1,892 @@
+{
+  "aggregate": {
+    "K=10": {
+      "Recall@K": 0.32,
+      "NDCG@K": 0.294,
+      "HR@K": 0.72,
+      "n_queries": 25
+    },
+    "K=20": {
+      "Recall@K": 0.488,
+      "NDCG@K": 0.3643,
+      "HR@K": 0.84,
+      "n_queries": 25
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "q01",
+      "query": "tempat kemah dengan pemandangan gunung dan udara sejuk",
+      "metrics": {
+        "K=10": {
+          "recall": 0.2,
+          "ndcg": 0.107,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.2,
+          "ndcg": 0.107,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camping Hill Gedang Sari",
+        "Camping Ground Bukit Klangon",
+        "Jogja Camp",
+        "Camp Ground",
+        "Watu Gendong Camping Hills",
+        "Camping Ground Bukit Ngisis",
+        "Camping Ground Kampung Sakinah",
+        "Sinolewah Camping Ground",
+        "Watu Gendong Camping Hills Outbond Center Adventure",
+        "Gerbang Merapi Mountain View"
+      ],
+      "relevant": [
+        "Sinolewah Camping Ground",
+        "Camp Ground Bukit Sikunir",
+        "Camping Ground Sikunir Sembungan Dieng",
+        "Kuncen Camp Ground",
+        "Camp Ground Puncak Ungaran"
+      ]
+    },
+    {
+      "query_id": "q02",
+      "query": "camping ground yang mudah diakses dengan toilet bersih",
+      "metrics": {
+        "K=10": {
+          "recall": 0.4,
+          "ndcg": 0.2091,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.3905,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camp Ground",
+        "Camping Ground Wanagama",
+        "Sinolewah Camping Ground",
+        "Biosfer 2 Camping Ground",
+        "Camping Ground Bukit Klangon",
+        "Caub (Camp Area Umbul Bengkok)",
+        "Camping Ground Kampung Sakinah",
+        "Potrobayan River Camp",
+        "Jogja Camp",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu"
+      ],
+      "relevant": [
+        "Jogja Camp",
+        "Kuncen Camp Ground",
+        "Camping Umbul Sidomukti",
+        "Lor Sambi Camping Ground",
+        "Potrobayan River Camp"
+      ]
+    },
+    {
+      "query_id": "q03",
+      "query": "lokasi kemah untuk keluarga dengan anak kecil, aman dan tidak terlalu jauh",
+      "metrics": {
+        "K=10": {
+          "recall": 0.4,
+          "ndcg": 0.4462,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.6108,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Jogja Camp",
+        "Campground Sekipan",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "The Joglo Camp",
+        "Camp Ground",
+        "Camping Mawar",
+        "Camping Ground Bukit Klangon",
+        "Kuncen Camp Ground",
+        "Camping Ground Kampung Sakinah",
+        "Campgrounds Kedungrejo"
+      ],
+      "relevant": [
+        "Sinolewah Camping Ground",
+        "Jogja Camp",
+        "Kuncen Camp Ground",
+        "Camping Umbul Sidomukti",
+        "Becici Peak"
+      ]
+    },
+    {
+      "query_id": "q04",
+      "query": "tempat kemah murah dengan fasilitas lengkap",
+      "metrics": {
+        "K=10": {
+          "recall": 0.4,
+          "ndcg": 0.3161,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.4,
+          "ndcg": 0.3161,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camping Ground Kampung Sakinah",
+        "Jogja Camp",
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Villa & Camping Ground Pinus Kenteng",
+        "Camping Ground Bukit Klangon",
+        "Camping Ground Wanagama",
+        "The Joglo Camp",
+        "Kuncen Camp Ground",
+        "Camp Ground"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Jogja Camp",
+        "Waduk Sermo",
+        "Potrobayan River Camp",
+        "Becici Peak"
+      ]
+    },
+    {
+      "query_id": "q05",
+      "query": "camping di tepi danau atau sumber air dengan suasana alam",
+      "metrics": {
+        "K=10": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        },
+        "K=20": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        }
+      },
+      "retrieved": [
+        "Potrobayan River Camp",
+        "Camping Ground Pantai Menganti",
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Jogja Camp",
+        "Camping Ground Wanagama",
+        "Camping Ground Kampung Sakinah",
+        "Bukit Camping Menganti Beach",
+        "Camping Ground Laguna Pantai Glagah",
+        "Camping Ground Bukit Ngisis"
+      ],
+      "relevant": [
+        "Telaga Cebong",
+        "Telaga Dringo",
+        "Waduk Sermo",
+        "CAUB (Camp Area Umbul Bengkok)",
+        "Ekowisata Kali Talang"
+      ]
+    },
+    {
+      "query_id": "q06",
+      "query": "tempat kemah dengan pemandangan bintang dan milky way",
+      "metrics": {
+        "K=10": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        },
+        "K=20": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        }
+      },
+      "retrieved": [
+        "Camping Ground Bukit Ngisis",
+        "Bumi Perkemahan Desa Kajar",
+        "Watu Gendong Camping Hills",
+        "Jogja Camp",
+        "Camping Hill Gedang Sari",
+        "Watu Gendong Camping Hills Outbond Center Adventure",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Campground Sekipan",
+        "Camping Ground Bukit Klangon",
+        "Bukit Camping Menganti Beach"
+      ],
+      "relevant": [
+        "Telaga Dringo",
+        "Camp Ground Bukit Sikunir",
+        "Camping Ground Sikunir Sembungan Dieng",
+        "Sinolewah Camping Ground",
+        "Telaga Cebong"
+      ]
+    },
+    {
+      "query_id": "q07",
+      "query": "kemah di pantai dengan suasana laut dan pasir",
+      "metrics": {
+        "K=10": {
+          "recall": 1.0,
+          "ndcg": 0.9818,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 1.0,
+          "ndcg": 0.9818,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camping Ground Pantai Menganti",
+        "Ngrumput Beach",
+        "Bukit Camping Menganti Beach",
+        "Pantai Wohkudu",
+        "Camping Ground Laguna Pantai Glagah",
+        "Campground Sekipan",
+        "Watu Kodok Beach",
+        "Camping Mawar",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Camping Ground Kampung Sakinah"
+      ],
+      "relevant": [
+        "Ngrumput Beach",
+        "Watu Kodok Beach",
+        "Camping Ground Pantai Menganti",
+        "Bukit Camping Menganti Beach",
+        "Pantai Wohkudu"
+      ]
+    },
+    {
+      "query_id": "q08",
+      "query": "camping ground yang tidak terlalu ramai dan sepi pengunjung",
+      "metrics": {
+        "K=10": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        },
+        "K=20": {
+          "recall": 0.2,
+          "ndcg": 0.0772,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Bukit Klangon",
+        "Jogja Camp",
+        "Camping Mawar",
+        "Camping Ground Wanagama",
+        "Campgrounds Kedungrejo",
+        "Camping Ground Bukit Ngisis",
+        "Camp Ground",
+        "Sinolewah Camping Ground"
+      ],
+      "relevant": [
+        "Telaga Dringo",
+        "Bumi Perkemahan Desa Kajar",
+        "Bumi Perkemahan Kedungrejo",
+        "Biosfer 2 Camping Ground",
+        "Gunung Cilik Kaliurip Wonosobo"
+      ]
+    },
+    {
+      "query_id": "q09",
+      "query": "tempat kemah dekat Jogja atau Sleman yang mudah dicapai",
+      "metrics": {
+        "K=10": {
+          "recall": 0.8,
+          "ndcg": 0.8208,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 1.0,
+          "ndcg": 0.9076,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camping Ground Bukit Klangon",
+        "Sinolewah Camping Ground",
+        "Jogja Camp",
+        "Campgrounds Kleresede",
+        "Camp Ground",
+        "Teras Merapi",
+        "Ledok Sambi Ecopark",
+        "Campground Sekipan",
+        "Camping Ground Kampung Sakinah",
+        "Lor Sambi Camping Ground"
+      ],
+      "relevant": [
+        "Sinolewah Camping Ground",
+        "Kuncen Camp Ground",
+        "Jogja Camp",
+        "Camping Ground Bukit Klangon",
+        "Lor Sambi Camping Ground"
+      ]
+    },
+    {
+      "query_id": "q10",
+      "query": "camping dengan view sunrise dan sunset yang bagus",
+      "metrics": {
+        "K=10": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        },
+        "K=20": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Camping Ground Bukit Ngisis",
+        "Jogja Camp",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Pantai Menganti",
+        "Camping Hill Gedang Sari",
+        "Camping Ground Laguna Pantai Glagah",
+        "Camping Ground Bukit Klangon",
+        "Camping Ground Wanagama"
+      ],
+      "relevant": [
+        "Camp Ground Bukit Sikunir",
+        "Telaga Dringo",
+        "Becici Peak",
+        "Camping Ground Sikunir Sembungan Dieng",
+        "Camp Ground Puncak Ungaran"
+      ]
+    },
+    {
+      "query_id": "q11",
+      "query": "tempat kemah untuk pemula yang tidak terlalu ekstrim",
+      "metrics": {
+        "K=10": {
+          "recall": 0.2,
+          "ndcg": 0.3392,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.6,
+          "ndcg": 0.4994,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Jogja Camp",
+        "Campground Sekipan",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Bukit Klangon",
+        "Camp Ground",
+        "Camping Mawar",
+        "Campgrounds Kedungrejo",
+        "Camping Ground Bukit Ngisis",
+        "Camping Ground Wanagama",
+        "The Joglo Camp"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Jogja Camp",
+        "Camping Umbul Sidomukti",
+        "Lor Sambi Camping Ground",
+        "Ledok Sambi Ecopark"
+      ]
+    },
+    {
+      "query_id": "q12",
+      "query": "kemah di hutan pinus yang tenang dan asri",
+      "metrics": {
+        "K=10": {
+          "recall": 0.2,
+          "ndcg": 0.3392,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.2,
+          "ndcg": 0.3392,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Jogja Camp",
+        "Camping Mawar",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Campgrounds Kedungrejo",
+        "Camping Ground Kampung Sakinah",
+        "Camp Ground",
+        "Camping Ground Wanagama",
+        "Camping Hill Gedang Sari",
+        "The Joglo Camp"
+      ],
+      "relevant": [
+        "Pinusan Nglimut",
+        "Kaliurang Forest Camp",
+        "Campground Sekipan",
+        "Camp Ground Puncak Ungaran",
+        "Ratan Lurung Basecamp Gedongsongo"
+      ]
+    },
+    {
+      "query_id": "q13",
+      "query": "tempat kemah yang menyediakan sewa tenda dan peralatan lengkap",
+      "metrics": {
+        "K=10": {
+          "recall": 0.6,
+          "ndcg": 0.3843,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.4759,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Camping Ground Kampung Sakinah",
+        "Jogja Camp",
+        "Camping Ground Bukit Ngisis",
+        "The Joglo Camp",
+        "Campgrounds Kedungrejo",
+        "Camping Ground Bukit Klangon",
+        "Camping Ground Pantai Menganti",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Camping Ground Bukit Klangon",
+        "Potrobayan River Camp",
+        "Camping Ground Bukit Ngisis",
+        "Jogja Camp"
+      ]
+    },
+    {
+      "query_id": "q14",
+      "query": "camping ground dengan area luas dan banyak spot tenda",
+      "metrics": {
+        "K=10": {
+          "recall": 0.4,
+          "ndcg": 0.205,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.6,
+          "ndcg": 0.2849,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Bukit Ngisis",
+        "Campgrounds Kedungrejo",
+        "Camping Ground Bukit Klangon",
+        "Jogja Camp",
+        "Kuncen Camp Ground",
+        "Camping Ground Karimunjawa",
+        "Camp Ground"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Sinolewah Camping Ground",
+        "Lor Sambi Camping Ground",
+        "Bumi Perkemahan Girikaton Pakem Sleman",
+        "Camp Ground"
+      ]
+    },
+    {
+      "query_id": "q15",
+      "query": "tempat kemah di Dieng yang dingin dan berkabut",
+      "metrics": {
+        "K=10": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        },
+        "K=20": {
+          "recall": 0.2,
+          "ndcg": 0.083,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camping Ground Bukit Klangon",
+        "Camping Mawar",
+        "Camping Ground Kampung Sakinah",
+        "Sinolewah Camping Ground",
+        "Campground Sekipan",
+        "Camping Hill Gedang Sari",
+        "Campgrounds Kleresede",
+        "Jogja Camp",
+        "Camping Ground Bukit Ngisis",
+        "Camp Ground"
+      ],
+      "relevant": [
+        "Telaga Dringo",
+        "Camp Ground Bukit Sikunir",
+        "Camping Ground Sikunir Sembungan Dieng",
+        "Telaga Cebong",
+        "SIKUNIR OUTDOOR (bathotis Adventure)"
+      ]
+    },
+    {
+      "query_id": "q16",
+      "query": "kemah dengan akses jalan yang mudah dan bisa dilalui mobil",
+      "metrics": {
+        "K=10": {
+          "recall": 0.6,
+          "ndcg": 0.5774,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.669,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Jogja Camp",
+        "Campground Sekipan",
+        "Camping Ground Bukit Klangon",
+        "Camp Ground",
+        "Kuncen Camp Ground",
+        "Camping Mawar",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Sinolewah Camping Ground",
+        "The Joglo Camp",
+        "Camping Ground Wanagama"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Jogja Camp",
+        "Sinolewah Camping Ground",
+        "Camping Umbul Sidomukti",
+        "Ledok Sambi Ecopark"
+      ]
+    },
+    {
+      "query_id": "q17",
+      "query": "tempat camping yang bersih dan pengelolanya ramah",
+      "metrics": {
+        "K=10": {
+          "recall": 0.4,
+          "ndcg": 0.4372,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.5929,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Jogja Camp",
+        "Campground Sekipan",
+        "Campgrounds Kedungrejo",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Bukit Klangon",
+        "Camp Ground",
+        "Camping Ground Wanagama",
+        "Camping Mawar",
+        "Camping Ground Bukit Ngisis",
+        "Sinolewah Camping Ground"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Jogja Camp",
+        "Sinolewah Camping Ground",
+        "Potrobayan River Camp",
+        "Camping Umbul Sidomukti"
+      ]
+    },
+    {
+      "query_id": "q18",
+      "query": "tempat kemah dengan harga terjangkau sekitar 20 ribu",
+      "metrics": {
+        "K=10": {
+          "recall": 0.4,
+          "ndcg": 0.3161,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.4,
+          "ndcg": 0.3161,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Jogja Camp",
+        "Camping Ground Kampung Sakinah",
+        "Villa & Camping Ground Pinus Kenteng",
+        "The Joglo Camp",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Campgrounds Kedungrejo",
+        "Camp Ground",
+        "Camping Ground Pantai Menganti"
+      ],
+      "relevant": [
+        "Waduk Sermo",
+        "Becici Peak",
+        "Telaga Dringo",
+        "Camp Ground",
+        "Camping Mawar"
+      ]
+    },
+    {
+      "query_id": "q19",
+      "query": "camping ground dengan spot foto instagramable dan view alam indah",
+      "metrics": {
+        "K=10": {
+          "recall": 0.2,
+          "ndcg": 0.3392,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.2,
+          "ndcg": 0.3392,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camping Ground Bukit Ngisis",
+        "Camping Ground Bukit Klangon",
+        "Camp Ground",
+        "Camping Ground Kampung Sakinah",
+        "Campground Sekipan",
+        "Jogja Camp",
+        "Camping Ground Wanagama",
+        "Camping Hill Gedang Sari",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Sinolewah Camping Ground"
+      ],
+      "relevant": [
+        "Camping Ground Bukit Ngisis",
+        "Telaga Cebong",
+        "Becici Peak",
+        "Camp Ground Bukit Sikunir",
+        "Watu Mabur Lemahbang Rock Cliff"
+      ]
+    },
+    {
+      "query_id": "q20",
+      "query": "kemah di dekat sumber air bersih dan ada mushola",
+      "metrics": {
+        "K=10": {
+          "recall": 0.4,
+          "ndcg": 0.4462,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.6063,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Potrobayan River Camp",
+        "Caub (Camp Area Umbul Bengkok)",
+        "Camping Mawar",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Campground Sekipan",
+        "The Joglo Camp",
+        "Camping Ground Kampung Sakinah",
+        "Kuncen Camp Ground",
+        "Camping Ground Bukit Klangon",
+        "Ledok Sambi Ecopark"
+      ],
+      "relevant": [
+        "Camping Umbul Sidomukti",
+        "Jogja Camp",
+        "Kuncen Camp Ground",
+        "Potrobayan River Camp",
+        "CAUB (Camp Area Umbul Bengkok)"
+      ]
+    },
+    {
+      "query_id": "q21",
+      "query": "tempat camping yang aman untuk solo camping atau camping sendirian",
+      "metrics": {
+        "K=10": {
+          "recall": 0.6,
+          "ndcg": 0.4473,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.5245,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Jogja Camp",
+        "Camping Ground Bukit Klangon",
+        "Camping Mawar",
+        "Camp Ground",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Wanagama",
+        "Campgrounds Kedungrejo",
+        "Sinolewah Camping Ground",
+        "Campgrounds Kleresede"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Sinolewah Camping Ground",
+        "Jogja Camp",
+        "Lor Sambi Camping Ground",
+        "Camp Ground"
+      ]
+    },
+    {
+      "query_id": "q22",
+      "query": "kemah paket glamping mewah all inclusive",
+      "metrics": {
+        "K=10": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        },
+        "K=20": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        }
+      },
+      "retrieved": [
+        "Teras Merapi",
+        "Waduk Sermo",
+        "Nawang Jagad",
+        "Pinusan Nglimut",
+        "Ledok Sambi Ecopark",
+        "Becici Peak",
+        "Ekowisata Kali Talang",
+        "Caub (Camp Area Umbul Bengkok)",
+        "Camping Mawar",
+        "Jogja Camp"
+      ],
+      "relevant": [
+        "Camping Ground Karimunjawa",
+        "Camping Ground Bukit Ngisis",
+        "GLAMPING MENOREH",
+        "Camping Umbul Sidomukti"
+      ]
+    },
+    {
+      "query_id": "q23",
+      "query": "tempat kemah dengan pemandangan Gunung Merapi",
+      "metrics": {
+        "K=10": {
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "hr": 0.0
+        },
+        "K=20": {
+          "recall": 0.4,
+          "ndcg": 0.1814,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Camping Hill Gedang Sari",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "Camping Mawar",
+        "Jogja Camp",
+        "Camp Ground",
+        "Watu Gendong Camping Hills",
+        "Camping Ground Bukit Ngisis",
+        "Campground Sekipan",
+        "The Joglo Camp",
+        "Camping Ground Wanagama"
+      ],
+      "relevant": [
+        "Camping Ground Bukit Klangon",
+        "GERBANG MERAPI MOUNTAIN VIEW",
+        "Teras Merapi",
+        "Sinolewah Camping Ground",
+        "Kuncen Camp Ground"
+      ]
+    },
+    {
+      "query_id": "q24",
+      "query": "tempat kemah di Jawa Tengah yang terkenal dan recommended",
+      "metrics": {
+        "K=10": {
+          "recall": 0.6,
+          "ndcg": 0.5393,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.8,
+          "ndcg": 0.6165,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Bumi Perkemahan Pleseran Nglurah Tawangmangu",
+        "The Joglo Camp",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Karimunjawa",
+        "Kuncen Camp Ground",
+        "Camping Umbul Sidomukti",
+        "Camping Ground Sikunir Sembungan Dieng",
+        "Camp Ground Bukit Sikunir"
+      ],
+      "relevant": [
+        "Telaga Dringo",
+        "Camp Ground Bukit Sikunir",
+        "Campground Sekipan",
+        "Camping Ground Sikunir Sembungan Dieng",
+        "Pinusan Nglimut"
+      ]
+    },
+    {
+      "query_id": "q25",
+      "query": "camping yang cocok untuk komunitas dan group besar",
+      "metrics": {
+        "K=10": {
+          "recall": 0.2,
+          "ndcg": 0.098,
+          "hr": 1.0
+        },
+        "K=20": {
+          "recall": 0.4,
+          "ndcg": 0.1871,
+          "hr": 1.0
+        }
+      },
+      "retrieved": [
+        "Campground Sekipan",
+        "Camping Mawar",
+        "Jogja Camp",
+        "Campgrounds Kedungrejo",
+        "Camping Ground Kampung Sakinah",
+        "Camping Ground Bukit Ngisis",
+        "Camping Ground Bukit Klangon",
+        "Camping Ground Pantai Menganti",
+        "Campgrounds Kleresede",
+        "Camping Ground Wanagama"
+      ],
+      "relevant": [
+        "Kuncen Camp Ground",
+        "Sinolewah Camping Ground",
+        "Bumi Perkemahan Desa Kajar",
+        "Camping Ground Wanagama",
+        "Lor Sambi Camping Ground"
+      ]
+    }
+  ]
+}

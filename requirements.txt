@@ -1,0 +1,29 @@
+# Requirements untuk UAS NLP — Kemah Finder
+# Gabungan dari NLP1 + Web Kemah Backend
+
+# ── Core ML & NLP ────────────────────────────────────────────────────────────
+scikit-learn>=1.3.0
+numpy>=1.24.0
+pandas>=2.0.0
+joblib>=1.3.0
+sentence-transformers>=2.2.2
+faiss-cpu>=1.7.4
+
+# ── Text Processing ───────────────────────────────────────────────────────────
+ftfy>=6.1.3
+regex>=2023.6.3
+
+# ── Web Backend ───────────────────────────────────────────────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+httpx>=0.25.0
+
+# ── Visualization (Notebooks) ─────────────────────────────────────────────────
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+requests>=2.31.0
+tqdm>=4.66.0

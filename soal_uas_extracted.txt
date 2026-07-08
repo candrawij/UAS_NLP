@@ -1,0 +1,417 @@
+﻿=== PAGE 1 ===
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+  
+LEMBAR SOAL UJIAN  
+Halaman 1 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+UJIAN AKHIR SEMESTER GENAP 2025/2026  
+Mata Kuliah  : Pemrosesan Bahasa Alami Berbasis Teks  Sifat  : Take Home / Project -Based  
+Hari/tanggal  : Sesuai Jadwal UAS  Waktu  : Sesuai Jadwal  
+Kelompok  : A11.4602 dan A11.4617  Dosen  : Junta Zeniarja, M.Kom  
+Soal Dikumpulkan  / Soal Tidak Dikumpulkan  
+Rancangan Penilaian Pembelajaran  
+Tabel 1. Mapping Klaster Sub -CPMK UAS terhadap CPL Prodi  
+Klaster Sub -CPMK UAS  CPL10 (%)  Bobot UAS (%)  
+Klaster A (Sub -CPMK10.1.1 -10.1.4): Fondasi NLP teks, konsep bahasa, 
+FSA/regex, dan preprocessing  20 20% 
+Klaster B (Sub -CPMK10.1.5 -10.1.6): Representasi teks, term weighting, edit 
+distance, dan similarity  20 20% 
+Klaster C (Sub -CPMK10.1.7 -10.1.12): Machine learning, evaluasi model, 
+word embedding, deep learning, dan clustering  25 25% 
+Klaster D (Sub -CPMK10.1.13 -10.1.14): Named Entity Recognition, BIO 
+tagging, POS/HMM, integrasi ABSA, dan aplikasi UI/UX  35 35% 
+Catatan: Untuk kepentingan asesmen UAS, Sub -CPMK pada minggu 1 -14 dalam RPS dikelompokkan ke dalam 
+empat klaster asesmen agar penilaian proyek lebih operasional, akuntabel, dan tetap sejalan dengan prinsip 
+Outcome Based Education (OBE).  
+CPL dan Klaster Sub -CPMK  Deskripsi  
+CPL10  Mampu merancang, mengimplementasikan, dan mengevaluasi solusi berbasis sistem cerdas 
+sesuai kebutuhan pengguna, perkembangan ilmu pengetahuan, dan praktik komputasi modern.  
+Klaster A  Mahasiswa mampu menjelaskan fondasi NLP, konsep bahasa, morfologi, sintaksis, semantik, 
+token, lemma, stem, ambiguitas bahasa, FSA/regex, serta menerapkan preprocessing teks 
+secara sistematis.  
+Klaster B  Mahasiswa mampu merepresentasikan teks secara numerik menggunakan BoW, N -Gram, TF -
+IDF, sparse representation, serta menghitung kemiripan kata/kalimat menggunakan edit 
+distance, Euclidean distance, dan cosine similarity.  
+Klaster C  Mahasiswa mampu membangun, melatih, dan mengevaluasi pipeline supervised/unsupervised 
+learning untuk PBA, termasuk KNN, Naive Bayes, evaluasi model, embedding, neural 
+network, deep learning, K -Means, dan DBSCAN.  
+Klaster D  Mahasiswa mampu merancang dan mengimplementasikan solusi NER berbasis BIO 
+tagging/POS/HMM serta mengintegrasikannya dengan Aspect -Based Sentiment Analysis 
+dalam aplikasi UI/UX yang dapat diuji pengguna.  
+ 
+ 
+ 
+ 
+ 
+
+=== PAGE 2 ===
+ 
+ 
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+ 
+LEMBAR SOAL UJIAN  
+ 
+Halaman 2 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+Tabel 2. Mapping Soal terhadap Klaster Sub -CPMK  
+Soal No.  Bentuk Soal  
+[Essay/PbBL/PjBL]  Materi/Komponen  Klaster A  Klaster B  Klaster C  Klaster D 
+/ Bobot  
+1 PjBL + proposal teknis  Problem formulation, domain data, 
+kebutuhan pengguna, UI/UX, dan 
+rancangan sistem  ΓêÜ   ΓêÜ 
+20% 
+2 PjBL + eksperimen 
+preprocessing  Regex/FSA, preprocessing, normalisasi, 
+BoW/N -Gram/TF -IDF, similarity  ΓêÜ ΓêÜ  ΓêÜ 
+20% 
+3 PjBL + modeling ABSA  Klasifikasi sentimen berbasis aspek, 
+supervised learning, training/testing, 
+evaluasi model   ΓêÜ ΓêÜ ΓêÜ 
+20% 
+4 PjBL + modeling NER  BIO tagging, NER, POS tagging/HMM 
+opsional, token -level evaluation, error 
+analysis  ΓêÜ  ΓêÜ ΓêÜ 
+20% 
+5 PjBL + presentasi/verifikasi  Aplikasi UI/UX final, dokumentasi, 
+portofolio, demo, integritas akademik  ΓêÜ ΓêÜ ΓêÜ ΓêÜ 
+20% 
+Keterangan: Pada Tabel 2, dosen menuliskan nomor soal, bentuk soal, materi/komponen proyek, mapping soal 
+terhadap klaster Sub -CPMK dengan memberi tanda (ΓêÜ), serta bobot soal (%) setiap komponen UAS.  
+Deskripsi Singkat Project UAS  
+UAS mata kuliah Pemrosesan Bahasa Alami Berbasis Teks dirancang sebagai proyek akhir berbasis Outcome 
+Based Education (OBE). Mahasiswa wajib membangun aplikasi/program NLP berbasis UI/UX dengan tema 
+utama Aspect -Based Sentiment Analysis (ABSA) dan Named En tity Recognition (NER). Aplikasi harus mampu 
+menerima input teks atau file CSV, melakukan preprocessing, mengekstraksi entitas/aspek menggunakan 
+NER/BIO tagging, memprediksi sentimen per aspek, menampilkan hasil secara informatif, dan menyediakan 
+evaluasi model yang dapat dipertanggungjawabkan.  
+Domain data dapat dipilih sesuai minat mahasiswa, misalnya review produk e -commerce, layanan kampus, 
+layanan publik, hotel/pariwisata, aplikasi digital, transportasi, pendidikan, atau domain lain yang etis dan tidak 
+melanggar privasi. Walaupun domain bebas , komponen ABSA dan NER wajib hadir secara eksplisit sebagai fitur 
+inti aplikasi. Mahasiswa dianjurkan menggunakan Python, Scikit -learn, NLTK/Sastrawi, Streamlit/Gradio/Flask, 
+atau framework lain yang relevan, dengan catatan seluruh keputusan teknis harus dijelaskan pada laporan.  
+ 
+ 
+ 
+ 
+ 
+
+=== PAGE 3 ===
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+  
+LEMBAR SOAL UJIAN  
+Halaman 3 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+Daftar Materi/Pilihan Modul yang Dapat Diintegrasikan ke Project  
+No. Materi NLP  Fokus Kompetensi  Peran dalam Project ABSA + NER  
+1 Pengantar NLP  Definisi PBA, sejarah rule -based -statistical -neural -
+transformer, aplikasi NLP  Wajib dijelaskan pada latar belakang dan rasional 
+project  
+2 Konsep bahasa  Morfologi, sintaksis, semantik, token, lemma, stem, 
+POS, ambiguitas  Digunakan untuk menjelaskan desain tokenisasi, label 
+NER, dan error analysis  
+3 FSA & Regular 
+Expression  Pencarian pola, rule -based extraction  Minimal satu fitur regex untuk validasi/ekstraksi teks 
+wajib ditunjukkan  
+4 Text Processing  Case folding, tokenization, stopword removal, 
+stemming/lemmatization, normalisasi slang/typo  Wajib diimplementasikan dan diuji  
+5 Representasi Teks  BoW, N -Gram, TF -IDF, Vector Space Model  Wajib untuk baseline ABSA klasik  
+6 Similarity  Minimum edit distance, Euclidean/cosine similarity  Digunakan untuk normalisasi typo/aspect suggestion 
+atau fitur eksplorasi  
+7 KNN untuk NLP  Pipeline supervised learning, train/test split  Opsional sebagai baseline pembanding ABSA  
+8 Naive Bayes untuk NLP  Klasifikasi teks dan probabilistic baseline  Sangat dianjurkan sebagai baseline ABSA  
+9 Evaluasi Model  Confusion matrix, accuracy, precision, recall, F1 -
+score, CV, overfitting/underfitting  Wajib untuk ABSA dan NER  
+10 Word Embedding  Word2Vec, FastText, GloVe, visualisasi embedding  Opsional/enrichment untuk representasi lanjutan  
+11 Neural Network/Deep 
+Learning  MLP/CNN/RNN/Transformer konseptual untuk 
+klasifikasi teks  Opsional untuk model lanjutan atau pembahasan 
+pengembangan  
+12 Clustering Teks  K-Means, DBSCAN, evaluasi clustering  Opsional untuk eksplorasi topik/aspect discovery  
+13 Named Entity Recognition  Konsep NER dan skema entitas  Wajib sebagai modul ekstraksi entitas/aspek  
+14 BIO Tagging & 
+POS/HMM  BIO tagging, POS tagging dengan HMM  Wajib untuk format label NER; POS/HMM minimal 
+dijelaskan atau diimplementasikan sederhana  
+Ketentuan Umum  
+ΓÇó Project dikerjakan secara individu sesuai kebijakan dosen . 
+ΓÇó Aplikasi wajib memiliki UI/UX yang dapat digunakan pengguna non -teknis, minimal memuat halaman input 
+teks, upload CSV, hasil NER, hasil ABSA, visualisasi evaluasi, dan halaman panduan penggunaan.  
+ΓÇó Dataset minimal yang disarankan: 300 -500 baris data ABSA berlabel aspect -sentiment dan 100 -200 kalimat 
+NER berlabel BIO. Dataset contoh boleh digunakan untuk latihan, tetapi nilai maksimal mensyaratkan 
+perluasan atau kurasi data mandiri.  
+ΓÇó Model minimal: satu baseline ABSA berbasis TF -IDF + supervised learning dan satu model/rule NER 
+berbasis BIO tagging. Nilai lebih diberikan jika terdapat pembanding model, cross -validation, embedding, 
+atau analisis error yang kuat.  
+ΓÇó Seluruh kode wajib dapat dijalankan ulang. Sertakan requirements.txt, README.md, dataset, notebook 
+eksperimen, source code aplikasi, model tersimpan, dan screenshot UI.  
+ΓÇó Penggunaan AI assistant diperbolehkan secara etis untuk membantu belajar, tetapi mahasiswa wajib 
+memahami kode, data, hasil evaluasi, dan siap diverifikasi lisan.  
+ΓÇó Plagiarisme kode/laporan, manipulasi dataset, atau ketidakmampuan menjelaskan project saat verifikasi 
+dapat menurunkan nilai signifikan.  
+ 
+
+=== PAGE 4 ===
+ 
+ 
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+ 
+LEMBAR SOAL UJIAN  
+ 
+Halaman 4 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+SOAL 01: Analisis Masalah, Domain Data, dan Rancangan Sistem ABSA + NER (20%, Klaster 
+A & D)  
+Output:  Dokumen rancangan 3 -5 halaman + wireframe UI/UX + skema dataset awal.  
+Tujuan:  Menilai kemampuan mahasiswa merumuskan masalah NLP berbasis teks, memilih domain data yang 
+relevan, menjelaskan kebutuhan pengguna, dan merancang sistem ABSA + NER yang selaras dengan outcome 
+mata kuliah.  
+Langkah:  
+1. Pilih satu domain data dan jelaskan masalah nyata yang akan diselesaikan aplikasi, misalnya analisis review 
+layanan kampus, review produk, komentar aplikasi, atau feedback pengguna.  
+2. Definisikan pengguna target, skenario penggunaan, input, output, batasan sistem, dan manfaat aplikasi.  
+3. Buat rancangan arsitektur sistem yang memuat alur: data input -> preprocessing -> NER/BIO tagging -> 
+ABSA -> evaluasi -> visualisasi UI/UX.  
+4. Buat wireframe sederhana minimal 3 layar: halaman input, halaman hasil analisis, dan halaman 
+evaluasi/dashboard.  
+5. Petakan rancangan tersebut ke minimal 6 materi dari 14 materi kuliah yang disediakan.  
+Rubrik:  ketajaman problem formulation (25%), kesesuaian domain dan dataset (20%), kualitas arsitektur sistem 
+(25%), kualitas rancangan UI/UX (20%), pemetaan ke materi kuliah/OBE (10%).  
+ 
+SOAL 02: Preprocessing, Regex/FSA, Representasi Teks, dan Similarity (20%, Klaster A, B & 
+D) 
+Output:  Notebook eksperimen preprocessing + tabel before -after preprocessing + bukti implementasi 
+regex/similarity.  
+Tujuan:  Menilai kemampuan mahasiswa menyiapkan data teks secara sistematis, dapat direproduksi, dan sesuai 
+kebutuhan modeling NLP.  
+Langkah:  
+1. Implementasikan case folding, tokenization, cleaning URL/mention/simbol, normalisasi slang/typo, 
+stopword removal, serta stemming/lemmatization bila relevan.  
+2. Gunakan regular expression untuk minimal dua fungsi: ekstraksi pola, validasi input, pembersihan teks, atau 
+deteksi kandidat entitas/aspek.  
+3. Tampilkan representasi BoW/N -Gram/TF -IDF pada data dan jelaskan sparse representation yang terbentuk.  
+
+=== PAGE 5 ===
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+  
+LEMBAR SOAL UJIAN  
+Halaman 5 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+4. Hitung minimum edit distance untuk contoh koreksi typo/aspect normalization serta cosine similarity untuk 
+kemiripan kalimat/review.  
+5. Berikan analisis dampak preprocessing terhadap kualitas fitur dan potensi kesalahan model.  
+Rubrik:  kelengkapan preprocessing (30%), kualitas implementasi regex/FSA (20%), ketepatan representasi teks 
+dan TF -IDF (25%), penerapan similarity/edit distance (15%), analisis dampak preprocessing (10%).  
+ 
+SOAL 03: Modeling Aspect -Based Sentiment Analysis (ABSA) dan Evaluasi Klasifikasi (20%, 
+Klaster B, C & D)  
+Output:  Model ABSA + notebook training/testing + confusion matrix + classification report.  
+Tujuan:  Menilai kemampuan mahasiswa membangun pipeline supervised learning untuk klasifikasi sentimen 
+berbasis aspek dan mengevaluasinya secara kuantitatif.  
+Langkah:  
+1. Siapkan dataset ABSA dengan kolom minimal: text, aspect, sentiment. Label sentiment minimal terdiri atas 
+positif, negatif, dan netral bila memungkinkan.  
+2. Bangun minimal satu baseline ABSA menggunakan TF -IDF + algoritma supervised learning, misalnya Naive 
+Bayes, KNN, Logistic Regression, SVM, atau model lain yang dijelaskan.  
+3. Pisahkan data training/testing dan jelaskan strategi split, class imbalance, dan potensi overfitting/underfitting.  
+4. Laporkan accuracy, precision, recall, F1 -score, confusion matrix, dan minimal 5 contoh error analysis.  
+5. Integrasikan fungsi prediksi ABSA ke aplikasi UI/UX agar pengguna dapat melihat sentimen per aspek.  
+Rubrik:  kualitas dataset dan label ABSA (25%), ketepatan pipeline supervised learning (25%), kelengkapan 
+evaluasi model (25%), error analysis (15%), integrasi ke UI/UX (10%).  
+ 
+SOAL 04: Modeling Named Entity Recognition (NER), BIO Tagging, dan POS/HMM (20%, 
+Klaster A, C & D)  
+Output:  Dataset BIO tagging + model/rule NER + evaluasi token -level/entity -level + visualisasi hasil NER.  
+Tujuan:  Menilai kemampuan mahasiswa memahami NER sebagai tugas sequence labeling dan 
+menghubungkannya dengan konsep bahasa, token, POS, serta BIO tagging.  
+Langkah:  
+1. Definisikan skema entitas yang digunakan, minimal memuat ASPECT dan boleh ditambah ORG, PROD, 
+LOC, PER, atau entitas domain lain.  
+2. Buat dataset BIO tagging dengan format token -label dan jelaskan aturan anotasi B -, I-, dan O.  
+3. Bangun model/rule NER menggunakan pendekatan yang dapat dijelaskan, misalnya rule -based regex, token 
+classifier, CRF, HMM sederhana, spaCy, atau pendekatan lain yang relevan.  
+
+=== PAGE 6 ===
+ 
+ 
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+ 
+LEMBAR SOAL UJIAN  
+ 
+Halaman 6 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+4. Jika tidak mengimplementasikan POS/HMM penuh, jelaskan secara konseptual bagaimana POS/HMM 
+dapat membantu NER dan berikan contoh sederhana.  
+5. Laporkan evaluasi NER: token accuracy, precision, recall, F1 -score per label, dan minimal 5 contoh 
+kesalahan tagging.  
+Rubrik:  ketepatan skema entitas dan BIO annotation (25%), kualitas implementasi NER (25%), pemahaman 
+POS/HMM atau sequence labeling (15%), kelengkapan evaluasi NER (25%), visualisasi/integrasi hasil NER 
+pada UI (10%).  
+ 
+SOAL 05: Aplikasi UI/UX Final, Portofolio, Presentasi, dan Verifikasi Keaslian (20%, Seluruh 
+Klaster)  
+Output:  Folder portofolio lengkap + aplikasi berjalan + video demo 3 -5 menit + presentasi 5 -8 slide + verifikasi 
+lisan.  
+Tujuan:  Menilai kemampuan mahasiswa mengintegrasikan seluruh komponen NLP menjadi aplikasi yang dapat 
+digunakan, didokumentasikan, dan dipertanggungjawabkan secara akademik.  
+Langkah:  
+1. Bangun aplikasi UI/UX menggunakan Streamlit, Gradio, Flask, Django, Tkinter, atau framework lain. 
+Minimal fitur: input teks, upload CSV, hasil NER, hasil ABSA, dan dashboard evaluasi.  
+2. Sertakan README.md yang menjelaskan instalasi, cara menjalankan training, cara menjalankan aplikasi, 
+struktur folder, dan contoh penggunaan.  
+3. Sertakan notebook eksperimen, source code, dataset, model tersimpan, laporan, screenshot UI, dan video 
+demo singkat.  
+4. Siapkan presentasi yang menjelaskan problem, data, preprocessing, model ABSA, model NER, evaluasi, 
+UI/UX, keterbatasan, dan rencana pengembangan.  
+5. Ikuti verifikasi lisan. Dosen berhak menguji kode, meminta running demo, menanyakan konsep, dan 
+memvalidasi keaslian pekerjaan.  
+Rubrik:  kelengkapan aplikasi dan fitur UI/UX (30%), kerapihan portofolio/reproducibility (20%), kualitas 
+presentasi/demo (20%), ketepatan jawaban verifikasi lisan (20%), integritas akademik (10%).  
+Format Laporan Akademik Project UAS (1 0-15 halaman)  
+1. Pendahuluan: latar belakang, problem statement, tujuan aplikasi, dan keterkaitan dengan PBA berbasis teks.  
+2. Tinjauan konsep: ringkasan teori NLP yang digunakan, minimal mencakup preprocessing, TF -IDF, 
+supervised learning, evaluasi model, ABSA, NER, dan BIO tagging.  
+
+=== PAGE 7 ===
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+  
+LEMBAR SOAL UJIAN  
+Halaman 7 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+3. Dataset: sumber data, cara pengumpulan/kurasi, jumlah data, contoh data, distribusi label sentiment, skema 
+label entitas, dan etika penggunaan data.  
+4. Metodologi: alur preprocessing, representasi teks, modeling ABSA, modeling NER, train/test split, cross -
+validation bila ada, dan rancangan UI/UX.  
+5. Hasil dan Evaluasi: metrik ABSA, metrik NER, confusion matrix, classification report, contoh prediksi 
+benar/salah, dan error analysis.  
+6. Implementasi Aplikasi: screenshot UI, alur pengguna, fitur input/output, upload CSV, visualisasi, dan 
+keterbatasan sistem.  
+7. Pemetaan OBE: hubungan project dengan CPL10, CPMK/Sub -CPMK, dan 14 materi kuliah.  
+8. Kesimpulan: capaian outcome, pembelajaran yang diperoleh, keterbatasan, dan rencana pengembangan 
+lanjutan.  
+ 
+Berkas yang Dikumpulkan (Format Folder Project UAS)  
+Folder/File  Isi yang Wajib Dikumpulkan  
+data/ absa_dataset.csv, ner_bio_dataset.tsv, data_dictionary.md  
+notebooks/  eksperimen_absa_ner.ipynb berisi preprocessing, training, evaluasi, dan contoh prediksi  
+src/ preprocessing.py, train_absa.py, train_ner.py, predict.py, utils.py  
+app/ app.py dan asset UI/UX aplikasi  
+models/  absa_model.joblib dan ner_model.joblib atau format model lain yang digunakan  
+reports/  laporan_uas_absa_ner.pdf, confusion matrix, classification report, dan error_analysis.md  
+presentation/  presentasi_uas_absa_ner.pdf  
+demo/  video_demo_link.txt atau file video demo singkat  
+proof/  screenshot_ui_home.png, screenshot_ui_result.png, dan log_running_app.txt  
+requirements.txt  Daftar dependensi untuk menjalankan ulang project  
+README.md  Panduan instalasi, struktur folder, cara training, cara menjalankan aplikasi, dan contoh penggunaan  
+Rubrik Analitik Penilaian  Project UAS  
+Komponen  Bobot Indikator Kinerja Utama  Evidence yang Dinilai  
+1. Rancangan Sistem & UI/UX  20% Masalah jelas, domain relevan, alur sistem benar, 
+wireframe dapat dipahami, dan sesuai kebutuhan 
+pengguna.  Proposal teknis, arsitektur, wireframe, 
+pemetaan materi.  
+2. Preprocessing & Representasi 
+Teks 20% Pipeline preprocessing lengkap, regex/similarity 
+digunakan, TF -IDF/BoW/N -Gram dijelaskan, 
+dan analisis dampak preprocessing kuat.  Notebook, tabel before -after, output fitur, 
+similarity/edit distance.  
+3. ABSA & Evaluasi Klasifikasi  20% Model ABSA berjalan, pipeline supervised 
+learning benar, evaluasi lengkap, dan error 
+analysis argumentatif.  Model, confusion matrix, classification 
+report, notebook.  
+4. NER & BIO Tagging  20% Skema entitas tepat, dataset BIO rapi, model/rule 
+NER berjalan, evaluasi token/entity jelas.  Dataset BIO, model NER, hasil tagging, 
+metrik, analisis error.  
+5. Portofolio, Demo, Presentasi, 
+Integritas  20% Aplikasi dapat dijalankan ulang, dokumentasi 
+lengkap, presentasi runtut, dan mahasiswa 
+mampu menjawab verifikasi lisan.  Folder final, README, video demo, 
+presentasi, verifikasi lisan.  
+ 
+
+=== PAGE 8 ===
+ 
+ 
+FM-UDINUS-BM-04-15/R0 
+  
+ 
+              JL. IMAM BONJOL NO. 207 SEMARANG TELP. 024 -3575915, 024 -3575916  
+ 
+LEMBAR SOAL UJIAN  
+ 
+Halaman 8 dari 8 
+ 
+ 
+ 
+ 
+ 
+ 
+Catatan Tambahan Penilaian  
+ΓÇó Penilaian menitikberatkan pada ketercapaian outcome: mahasiswa tidak hanya membuat aplikasi, tetapi 
+mampu menjelaskan alasan teknis, keterbatasan, dan validitas evaluasi.  
+ΓÇó Keberhasilan aplikasi berjalan bukan satu -satunya penentu nilai; kualitas dataset, metodologi, evaluasi, 
+dokumentasi, dan kemampuan menjelaskan konsep tetap menjadi faktor utama.  
+ΓÇó Mahasiswa wajib menunjukkan jejak berpikir ilmiah: mengapa memilih preprocessing tertentu, mengapa 
+memilih model tertentu, bagaimana mengevaluasi, dan bagaimana memperbaiki error.  
+ΓÇó Skema ini menggabungkan project -based learning, portfolio assessment, dan verifikasi lisan untuk menjamin 
+integritas akademik.  
+ΓÇó Dosen dapat meminta mahasiswa menjalankan ulang kode pada saat verifikasi. Project yang tidak 
+reproducible dapat dikenakan pengurangan nilai pada aspek portofolio dan integritas.  
+ 
+SELAMAT MENGERJAKAN  
+
+

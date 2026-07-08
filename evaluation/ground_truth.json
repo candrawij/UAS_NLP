@@ -1,0 +1,127 @@
+[
+  {
+    "query_id": "q01",
+    "query": "tempat kemah dengan pemandangan gunung dan udara sejuk",
+    "tempat_relevan": ["Sinolewah Camping Ground", "Camp Ground Bukit Sikunir", "Camping Ground Sikunir Sembungan Dieng", "Kuncen Camp Ground", "Camp Ground Puncak Ungaran"]
+  },
+  {
+    "query_id": "q02",
+    "query": "camping ground yang mudah diakses dengan toilet bersih",
+    "tempat_relevan": ["Jogja Camp", "Kuncen Camp Ground", "Camping Umbul Sidomukti", "Lor Sambi Camping Ground", "Potrobayan River Camp"]
+  },
+  {
+    "query_id": "q03",
+    "query": "lokasi kemah untuk keluarga dengan anak kecil, aman dan tidak terlalu jauh",
+    "tempat_relevan": ["Sinolewah Camping Ground", "Jogja Camp", "Kuncen Camp Ground", "Camping Umbul Sidomukti", "Becici Peak"]
+  },
+  {
+    "query_id": "q04",
+    "query": "tempat kemah murah dengan fasilitas lengkap",
+    "tempat_relevan": ["Kuncen Camp Ground", "Jogja Camp", "Waduk Sermo", "Potrobayan River Camp", "Becici Peak"]
+  },
+  {
+    "query_id": "q05",
+    "query": "camping di tepi danau atau sumber air dengan suasana alam",
+    "tempat_relevan": ["Telaga Cebong", "Telaga Dringo", "Waduk Sermo", "CAUB (Camp Area Umbul Bengkok)", "Ekowisata Kali Talang"]
+  },
+  {
+    "query_id": "q06",
+    "query": "tempat kemah dengan pemandangan bintang dan milky way",
+    "tempat_relevan": ["Telaga Dringo", "Camp Ground Bukit Sikunir", "Camping Ground Sikunir Sembungan Dieng", "Sinolewah Camping Ground", "Telaga Cebong"]
+  },
+  {
+    "query_id": "q07",
+    "query": "kemah di pantai dengan suasana laut dan pasir",
+    "tempat_relevan": ["Ngrumput Beach", "Watu Kodok Beach", "Camping Ground Pantai Menganti", "Bukit Camping Menganti Beach", "Pantai Wohkudu"]
+  },
+  {
+    "query_id": "q08",
+    "query": "camping ground yang tidak terlalu ramai dan sepi pengunjung",
+    "tempat_relevan": ["Telaga Dringo", "Bumi Perkemahan Desa Kajar", "Bumi Perkemahan Kedungrejo", "Biosfer 2 Camping Ground", "Gunung Cilik Kaliurip Wonosobo"]
+  },
+  {
+    "query_id": "q09",
+    "query": "tempat kemah dekat Jogja atau Sleman yang mudah dicapai",
+    "tempat_relevan": ["Sinolewah Camping Ground", "Kuncen Camp Ground", "Jogja Camp", "Camping Ground Bukit Klangon", "Lor Sambi Camping Ground"]
+  },
+  {
+    "query_id": "q10",
+    "query": "camping dengan view sunrise dan sunset yang bagus",
+    "tempat_relevan": ["Camp Ground Bukit Sikunir", "Telaga Dringo", "Becici Peak", "Camping Ground Sikunir Sembungan Dieng", "Camp Ground Puncak Ungaran"]
+  },
+  {
+    "query_id": "q11",
+    "query": "tempat kemah untuk pemula yang tidak terlalu ekstrim",
+    "tempat_relevan": ["Kuncen Camp Ground", "Jogja Camp", "Camping Umbul Sidomukti", "Lor Sambi Camping Ground", "Ledok Sambi Ecopark"]
+  },
+  {
+    "query_id": "q12",
+    "query": "kemah di hutan pinus yang tenang dan asri",
+    "tempat_relevan": ["Pinusan Nglimut", "Kaliurang Forest Camp", "Campground Sekipan", "Camp Ground Puncak Ungaran", "Ratan Lurung Basecamp Gedongsongo"]
+  },
+  {
+    "query_id": "q13",
+    "query": "tempat kemah yang menyediakan sewa tenda dan peralatan lengkap",
+    "tempat_relevan": ["Kuncen Camp Ground", "Camping Ground Bukit Klangon", "Potrobayan River Camp", "Camping Ground Bukit Ngisis", "Jogja Camp"]
+  },
+  {
+    "query_id": "q14",
+    "query": "camping ground dengan area luas dan banyak spot tenda",
+    "tempat_relevan": ["Kuncen Camp Ground", "Sinolewah Camping Ground", "Lor Sambi Camping Ground", "Bumi Perkemahan Girikaton Pakem Sleman", "Camp Ground"]
+  },
+  {
+    "query_id": "q15",
+    "query": "tempat kemah di Dieng yang dingin dan berkabut",
+    "tempat_relevan": ["Telaga Dringo", "Camp Ground Bukit Sikunir", "Camping Ground Sikunir Sembungan Dieng", "Telaga Cebong", "SIKUNIR OUTDOOR (bathotis Adventure)"]
+  },
+  {
+    "query_id": "q16",
+    "query": "kemah dengan akses jalan yang mudah dan bisa dilalui mobil",
+    "tempat_relevan": ["Kuncen Camp Ground", "Jogja Camp", "Sinolewah Camping Ground", "Camping Umbul Sidomukti", "Ledok Sambi Ecopark"]
+  },
+  {
+    "query_id": "q17",
+    "query": "tempat camping yang bersih dan pengelolanya ramah",
+    "tempat_relevan": ["Kuncen Camp Ground", "Jogja Camp", "Sinolewah Camping Ground", "Potrobayan River Camp", "Camping Umbul Sidomukti"]
+  },
+  {
+    "query_id": "q18",
+    "query": "tempat kemah dengan harga terjangkau sekitar 20 ribu",
+    "tempat_relevan": ["Waduk Sermo", "Becici Peak", "Telaga Dringo", "Camp Ground", "Camping Mawar"]
+  },
+  {
+    "query_id": "q19",
+    "query": "camping ground dengan spot foto instagramable dan view alam indah",
+    "tempat_relevan": ["Camping Ground Bukit Ngisis", "Telaga Cebong", "Becici Peak", "Camp Ground Bukit Sikunir", "Watu Mabur Lemahbang Rock Cliff"]
+  },
+  {
+    "query_id": "q20",
+    "query": "kemah di dekat sumber air bersih dan ada mushola",
+    "tempat_relevan": ["Camping Umbul Sidomukti", "Jogja Camp", "Kuncen Camp Ground", "Potrobayan River Camp", "CAUB (Camp Area Umbul Bengkok)"]
+  },
+  {
+    "query_id": "q21",
+    "query": "tempat camping yang aman untuk solo camping atau camping sendirian",
+    "tempat_relevan": ["Kuncen Camp Ground", "Sinolewah Camping Ground", "Jogja Camp", "Lor Sambi Camping Ground", "Camp Ground"]
+  },
+  {
+    "query_id": "q22",
+    "query": "kemah paket glamping mewah all inclusive",
+    "tempat_relevan": ["Camping Ground Karimunjawa", "Camping Ground Bukit Ngisis", "GLAMPING MENOREH", "Camping Umbul Sidomukti"]
+  },
+  {
+    "query_id": "q23",
+    "query": "tempat kemah dengan pemandangan Gunung Merapi",
+    "tempat_relevan": ["Camping Ground Bukit Klangon", "GERBANG MERAPI MOUNTAIN VIEW", "Teras Merapi", "Sinolewah Camping Ground", "Kuncen Camp Ground"]
+  },
+  {
+    "query_id": "q24",
+    "query": "tempat kemah di Jawa Tengah yang terkenal dan recommended",
+    "tempat_relevan": ["Telaga Dringo", "Camp Ground Bukit Sikunir", "Campground Sekipan", "Camping Ground Sikunir Sembungan Dieng", "Pinusan Nglimut"]
+  },
+  {
+    "query_id": "q25",
+    "query": "camping yang cocok untuk komunitas dan group besar",
+    "tempat_relevan": ["Kuncen Camp Ground", "Sinolewah Camping Ground", "Bumi Perkemahan Desa Kajar", "Camping Ground Wanagama", "Lor Sambi Camping Ground"]
+  }
+]

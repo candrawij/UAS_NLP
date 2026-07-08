@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ── Tailwind v4 Theme ─────────────────────────────────────────────────────── */
+@theme {
+  /* Font families */
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-body:    "Inter", sans-serif;
+
+  /* Forest Green palette */
+  --color-forest-50:  #f1f8f1;
+  --color-forest-100: #e8f5e9;
+  --color-forest-200: #c8e6c9;
+  --color-forest-300: #a5d6a7;
+  --color-forest-400: #66bb6a;
+  --color-forest-500: #4a7c59;
+  --color-forest-600: #3d6b4a;
+  --color-forest-700: #2d5a27;
+  --color-forest-800: #234520;
+  --color-forest-900: #1a2e1a;
+
+  /* Earth / Terracotta accent */
+  --color-earth-100: #fdebd0;
+  --color-earth-600: #c0632a;
+
+  /* Amber for ratings */
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+}
+
+/* ── Base styles ───────────────────────────────────────────────────────────── */
+:root {
+  --background: #f9fafb;
+  --foreground: #1a1a1a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* ── Utility classes ───────────────────────────────────────────────────────── */
+.font-heading {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.font-body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Hero overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+/* Smooth scrollbar */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}

@@ -1,0 +1,335 @@
+﻿======================================================================
+  SOAL 04 ΓÇö NER, BIO Tagging, dan POS/HMM
+  Project: Kemah Finder (UAS NLP)
+======================================================================
+
+-- [1A] GENERATE / LOAD DATASET BIO --------------------------------
+  Dataset sudah ada: E:\UAS_NLP\data\ner\ner_dataset.tsv
+
+-- [1B] LOAD & ANALISIS DATASET -------------------------------------
+  Total kalimat    : 110
+  Total token      : 830
+  Token "O"        : 563 (67.8%)
+
+  Distribusi Label:
+    B-LOC      ΓûêΓûêΓûê (58)
+    B-ORG       (11)
+    B-PRICE    Γûê (29)
+    B-PROD     Γûê (23)
+    B-TIME     Γûê (21)
+    I-LOC      ΓûêΓûê (49)
+    I-ORG       (9)
+    I-PRICE    Γûê (36)
+    I-PROD      (13)
+    I-TIME      (18)
+    O          ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (563)
+
+  Frekuensi Entitas:
+    LOC        ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (107)
+    PRICE      ΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûêΓûê (65)
+    TIME       ΓûêΓûêΓûêΓûêΓûêΓûêΓûê (39)
+    PROD       ΓûêΓûêΓûêΓûêΓûêΓûê (36)
+    ORG        ΓûêΓûêΓûê (20)
+
+-- [1C] CONTOH KALIMAT BIO TAGGED ----------------------------------
+  (5 kalimat pertama dengan entitas non-O)
+
+  Kalimat #1:
+    Kami                 O            
+    mendaki              O            
+    Gunung               B-LOC        [B-LOC]
+    Merbabu              I-LOC        [I-LOC]
+    via                  O            
+    Selo                 B-LOC        [B-LOC]
+    minggu               B-TIME       [B-TIME]
+    lalu                 I-TIME       [I-TIME]
+
+  Kalimat #2:
+    Pemandangan          O            
+    dari                 O            
+    puncak               O            
+    Gunung               B-LOC        [B-LOC]
+    Prau                 I-LOC        [I-LOC]
+    sangat               O            
+    indah                O            
+    sekali               O            
+
+  Kalimat #3:
+    Telaga               B-LOC        [B-LOC]
+    Dringo               I-LOC        [I-LOC]
+    adalah               O            
+    destinasi            O            
+    favorit              O            
+    para                 O            
+    pendaki              O            
+
+  Kalimat #4:
+    Bukit                B-LOC        [B-LOC]
+    Sikunir              I-LOC        [I-LOC]
+    menawarkan           O            
+    sunrise              O            
+    terbaik              O            
+    di                   O            
+    Dieng                B-LOC        [B-LOC]
+
+  Kalimat #5:
+    Camping              O            
+    di                   O            
+    Embung               B-LOC        [B-LOC]
+    Manajar              I-LOC        [I-LOC]
+    cocok                O            
+    untuk                O            
+    keluarga             O            
+
+-- [2A] KONSEP BIO TAGGING ------------------------------------------
+
+  Format BIO (Beginning-Inside-Outside):
+  
+  B-TYPE : Token PERTAMA dari entitas bertipe TYPE
+  I-TYPE : Token LANJUTAN (ke-2, ke-3, dst.) dari entitas bertipe TYPE
+  O      : Token di luar entitas mana pun (Outside)
+  
+  Contoh:
+  +--------------+----------------------------------------------+
+  | Token        | Label                                        |
+  +--------------+----------------------------------------------+
+  | Camping      | O         ΓåÉ bukan entitas                    |
+  | di           | O                                            |
+  | Gunung       | B-LOC     ΓåÉ AWAL entitas LOC "Gunung Prau"  |
+  | Prau         | I-LOC     ΓåÉ LANJUTAN entitas LOC             |
+  | via          | O                                            |
+  | Dieng        | B-LOC     ΓåÉ entitas LOC baru "Dieng"        |
+  | HTM          | O                                            |
+  | Rp           | B-PRICE   ΓåÉ AWAL entitas PRICE "Rp 25.000"  |
+  | 25.000       | I-PRICE   ΓåÉ LANJUTAN entitas PRICE           |
+  +--------------+----------------------------------------------+
+  
+  Kalimat: "Camping di Gunung Prau via Dieng HTM Rp 25.000"
+
+
+-- [2B] KONSEP POS TAGGING ------------------------------------------
+
+  Part-of-Speech (POS) Tagging: pelabelan kategori gramatikal setiap token.
+  
+  Tag POS umum dalam Bahasa Indonesia:
+  +--------+-----------------------------------------------------+
+  | Tag    | Deskripsi                                           |
+  +--------+-----------------------------------------------------+
+  | NN     | Nomina / Kata Benda (gunung, tenda, harga)         |
+  | NNP    | Nomina Proper / Nama Diri (Merbabu, Dieng)         |
+  | VB     | Verba / Kata Kerja (mendaki, camping, sewa)        |
+  | JJ     | Adjektiva / Kata Sifat (indah, bersih, murah)     |
+  | RB     | Adverbia / Kata Keterangan (sangat, sekali)        |
+  | CD     | Cardinal / Angka (25.000, 3, lima)                 |
+  | IN     | Preposisi / Kata Depan (di, dari, ke, via)        |
+  | CC     | Konjungsi (dan, atau, tapi, tetapi)               |
+  +--------+-----------------------------------------------------+
+  
+  Kaitan POS Γåö NER:
+  ΓÇó Token bertag NNP ΓåÆ kandidat kuat entitas LOC/ORG
+  ΓÇó Token bertag CD  ΓåÆ kandidat kuat entitas PRICE/TIME
+  ΓÇó Token bertag NN diikuti NNP ΓåÆ pola "Gunung [nama]" = LOC
+
+
+-- [2C] KONSEP HIDDEN MARKOV MODEL (HMM) UNTUK NER ------------------
+
+  HMM adalah model probabilistik untuk sequence labeling.
+  
+  Komponen HMM:
+  ΓÇó ╧Ç  : Distribusi probabilitas state awal P(label_0)
+  ΓÇó A  : Matriks transisi P(label_t | label_{t-1})
+  ΓÇó B  : Matriks emisi P(token_t | label_t)
+  
+  Decoding: Algoritma Viterbi
+  Viterbi mencari urutan label tersembunyi yang paling mungkin
+  menghasilkan urutan token yang diamati.
+  
+  Contoh Probabilitas Transisi (disederhanakan):
+  +----------+------+-------+-------+---------+--------+------+
+  |          |  O   | B-LOC | I-LOC | B-PRICE | B-PROD | ...  |
+  +----------+------+-------+-------+---------+--------+------+
+  |  O       | 0.80 | 0.08  | 0.00  | 0.06    | 0.04   | ...  |
+  |  B-LOC   | 0.30 | 0.00  | 0.70  | 0.00    | 0.00   | ...  |
+  |  I-LOC   | 0.40 | 0.00  | 0.55  | 0.00    | 0.00   | ...  |
+  |  B-PRICE | 0.40 | 0.00  | 0.00  | 0.00    | 0.00   | ...  |
+  +----------+------+-------+-------+---------+--------+------+
+  
+  Catatan: Dalam sistem ini kami menggunakan Rule-Based NER
+  (lebih tepat untuk domain terbatas & tidak butuh data latih besar).
+  HMM lebih cocok untuk corpus besar dengan anotasi lengkap.
+
+
+-- [2D] ESTIMASI EMPIRIS TRANSISI DARI DATASET ----------------------
+  Top-10 transisi label (dari ΓåÆ ke : count):
+    O            ΓåÆ O            : 382
+    <START>      ΓåÆ O            : 80
+    O            ΓåÆ <END>        : 75
+    B-LOC        ΓåÆ I-LOC        : 48
+    O            ΓåÆ B-LOC        : 45
+    I-LOC        ΓåÆ O            : 38
+    O            ΓåÆ B-PRICE      : 24
+    B-PRICE      ΓåÆ I-PRICE      : 24
+    O            ΓåÆ B-PROD       : 18
+    O            ΓåÆ B-TIME       : 16
+
+-- [3A] INISIALISASI MODEL RULE-BASED NER ---------------------------
+  Model RuleBasedNER berhasil diinisialisasi
+  Tipe entitas: ['LOC', 'ORG', 'PROD', 'PRICE', 'TIME']
+  LOC: 5 pola regex
+  ORG: 7 pola regex
+  PROD: 13 pola regex
+  PRICE: 6 pola regex
+  TIME: 11 pola regex
+
+-- [3B] DEMO PREDIKSI NER -------------------------------------------
+
+  Teks #1: "Camping di Gunung Merbabu via Selo sangat menyenangkan, tiket masuk Rp 25.000 per orang."
+    [LOC] "Gunung Merbab"
+    [LOC] "Selo sangat"
+    [PRICE] "Rp 25.000 per orang"
+
+  Teks #2: "Sewa sleeping bag dan tenda dome di Basecamp Prau harganya 50 ribu semalam."
+    [PROD] "sleeping bag"
+    [PROD] "tenda dome"
+    [LOC] "Basecamp Pra"
+    [PRICE] "50 ribu"
+
+  Teks #3: "TNGM menetapkan kuota 500 pendaki per hari untuk Gunung Merapi."
+    [ORG] "TNGM"
+    [LOC] "Gunung Merapi"
+
+  Teks #4: "Butuh 3 jam dari Telaga Dringo ke puncak Bukit Sikunir, mulai subuh."
+    [TIME] "3 jam"
+    [LOC] "Telaga Dring"
+    [LOC] "Bukit Sikunir"
+    [TIME] "subuh"
+
+  Teks #5: "Perhutani menjaga kawasan ini dengan baik, gratis masuk tapi bayar parkir 5 ribu."
+    [ORG] "Perhutani menjaga"
+    [PRICE] "gratis"
+    [PRICE] "5 ribu"
+
+-- [3C] DEMO BIO LABELING PER TOKEN ---------------------------------
+  Teks: "Camping di Gunung Prau via Dieng HTM Rp 25.000 per orang, sewa sleeping bag 50 ribu."
+
+  Token                Label       
+  -----------------------------------
+  Camping              O            
+  di                   O            
+  Gunung               B-LOC        ΓåÉ
+  Prau                 O            
+  via                  O            
+  Dieng                B-LOC        ΓåÉ
+  HTM                  O            
+  Rp                   B-PRICE      ΓåÉ
+  25.000               I-PRICE      ΓåÉ
+  per                  I-PRICE      ΓåÉ
+  orang,               O            
+  sewa                 O            
+  sleeping             B-PROD       ΓåÉ
+  bag                  I-PROD       ΓåÉ
+  50                   B-PRICE      ΓåÉ
+  ribu.                O            
+
+-- [4A] EVALUASI MODEL NER TERHADAP DATASET -------------------------
+
+  Token Accuracy   : 0.8675 (86.75%)
+  Macro Precision  : 0.7485
+  Macro Recall     : 0.7987
+  Macro F1-Score   : 0.7615
+  Total Token Eval : 830
+
+  Label         Precision     Recall         F1    Support
+  -------------------------------------------------------
+  B-LOC            0.8095     0.8793     0.8430         58
+  B-ORG            1.0000     0.9091     0.9524         11
+  B-PRICE          1.0000     0.9655     0.9825         29
+  B-PROD           0.8000     0.8696     0.8333         23
+  B-TIME           0.5357     0.7143     0.6122         21
+  I-LOC            0.6098     0.5102     0.5556         49
+  I-ORG            0.4375     0.7778     0.5600          9
+  I-PRICE          1.0000     0.8611     0.9254         36
+  I-PROD           0.6500     1.0000     0.7879         13
+  I-TIME           0.6429     0.5000     0.5625         18
+
+-- [4B] VISUALISASI DISTRIBUSI ENTITAS DATASET ----------------------
+  Visualisasi distribusi disimpan: fig7_ner_distribution.png
+
+-- [4C] VISUALISASI PERFORMA PER LABEL ------------------------------
+  Visualisasi performa disimpan: fig8_ner_performance.png
+
+-- [5A] ERROR ANALYSIS ΓÇö 5 CONTOH KESALAHAN PREDIKSI ---------------
+  Total kesalahan token ditemukan (sampel): 21
+
+  Error #1:
+    Kalimat : "Kami mendaki Gunung Merbabu via Selo minggu lalu"
+    Token   : "Merbabu"
+    Konteks : ['mendaki', 'Gunung', 'Merbabu', 'via', 'Selo']
+    True    : I-LOC
+    Pred    : O
+
+  Error #2:
+    Kalimat : "Kami mendaki Gunung Merbabu via Selo minggu lalu"
+    Token   : "minggu"
+    Konteks : ['via', 'Selo', 'minggu', 'lalu']
+    True    : B-TIME
+    Pred    : I-LOC
+
+  Error #3:
+    Kalimat : "Kami mendaki Gunung Merbabu via Selo minggu lalu"
+    Token   : "lalu"
+    Konteks : ['Selo', 'minggu', 'lalu']
+    True    : I-TIME
+    Pred    : O
+
+  Error #4:
+    Kalimat : "Pemandangan dari puncak Gunung Prau sangat indah sekali"
+    Token   : "Prau"
+    Konteks : ['puncak', 'Gunung', 'Prau', 'sangat', 'indah']
+    True    : I-LOC
+    Pred    : O
+
+  Error #5:
+    Kalimat : "Telaga Dringo adalah destinasi favorit para pendaki"
+    Token   : "Dringo"
+    Konteks : ['Telaga', 'Dringo', 'adalah', 'destinasi']
+    True    : I-LOC
+    Pred    : O
+
+  Analisis Umum Penyebab Error:
+  1. TOKENISASI TIDAK PRESISI ΓÇö split(' ') sederhana tidak menangani
+     tanda baca melekat (25.000, dll.) sehingga boundary token bisa bergeser.
+  2. AMBIGUITAS LOC ΓÇö nama kota umum (Wonosobo, Solo) bisa non-entitas
+     tapi pola regex selalu menandai sebagai LOC.
+  3. PRICE MULTI-TOKEN ΓÇö "15 ribu per orang" mencakup 4 token tapi pola
+     regex hanya menangkap 2 token, sehingga sisa token berlabel O (false neg.).
+  4. OVERLAP PATTERN ΓÇö "tenda dome" bisa masuk PROD, tapi jika diikuti
+     kalimat lain, regex mungkin menangkap terlalu banyak token (I-PROD berlebih).
+  5. ABSENSI KONTEKS ΓÇö regex tidak paham konteks kalimat sehingga kata
+     "malam" bisa TIME atau bukan tergantung kalimat.
+
+
+-- [6A] SIMPAN MODEL NER --------------------------------------------
+[NER] Model disimpan: E:\UAS_NLP\models\ner_model.joblib
+  Model tersimpan: E:\UAS_NLP\models\ner_model.joblib
+  Verifikasi load ΓÇö prediksi "Gunung Merbabu via Selo HTM Rp 25.000":
+    [LOC] "Gunung Merbab"
+    [LOC] "Selo HTM"
+    [PRICE] "Rp 25.000"
+  [OK] Model berhasil dimuat ulang
+
+-- [6B] SIMPAN HASIL EVALUASI ---------------------------------------
+  Evaluasi tersimpan: E:\UAS_NLP\data\ner\ner_evaluation.json
+
+======================================================================
+  RINGKASAN SOAL 04
+======================================================================
+
+  Γ£ô Dataset BIO   : 110 kalimat, 830 token
+  Γ£ô Tipe Entitas  : LOC, ORG, PROD, PRICE, TIME
+  Γ£ô Model         : RuleBasedNER (regex pattern matching)
+  Γ£ô Token Acc.    : 86.75%
+  Γ£ô Macro F1      : 0.7615
+  Γ£ô Model saved   : models/ner_model.joblib
+  Γ£ô Eval saved    : data/ner/ner_evaluation.json
+
