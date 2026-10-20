@@ -21,22 +21,119 @@ Kemah Finder adalah aplikasi web berbasis NLP yang membantu pengguna menemukan t
 
 ## Struktur Folder
 
-```
+Proyek **Kemah Finder** disusun dengan struktur modular yang memisahkan antara data pipeline, backend service, frontend application, dan eksperimen akademik. Berikut adalah peta struktur folder proyek:
+
+```text
 UAS_NLP/
-├── data/
-│   ├── raw/              ← Dataset mentah (corpus_master.csv, info_tempat.csv)
-│   ├── processed/        ← Data hasil preprocessing & tagging ABSA
-│   ├── embeddings/       ← FAISS index & numpy embeddings
-│   └── ner/              ← Dataset BIO & evaluasi NER
-├── notebooks/            ← Notebook eksperimen per soal (soal01–soal05)
-├── src/                  ← Modul ML utama
-├── backend/              ← FastAPI backend
-├── frontend/             ← Next.js frontend
-├── models/               ← Model tersimpan (.joblib)
-├── evaluation/           ← Ground truth & hasil evaluasi retrieval
-├── proof/                ← Screenshot UI
-└── requirements.txt
+├── backend/                  ← REST API Backend menggunakan FastAPI
+│   ├── config.py             ← Pengaturan konfigurasi & environment variables
+│   ├── main.py               ← Entrypoint aplikasi FastAPI & CORS
+│   ├── models.py             ← Validasi skema Request & Response (Pydantic)
+│   ├── requirements.txt      ← Dependensi khusus Backend
+│   ├── routers/              ← Endpoint API Controller per kategori
+│   │   ├── absa.py           ← Endpoint deteksi aspek & sentimen ulasan
+│   │   ├── admin.py          ← Endpoint manajemen CRUD lokasi wisata (Admin)
+│   │   ├── dashboard.py      ← Endpoint penarikan metrik evaluasi model
+│   │   ├── ner.py            ← Endpoint ekstraksi entitas NER dari teks
+│   │   ├── places.py         ← Endpoint query data tempat kemah
+│   │   └── recommend.py      ← Endpoint Semantic Search berbasis SBERT
+│   └── services/             ← Logika bisnis inti backend
+│       ├── absa_service.py   ← Model inference ABSA menggunakan Logistic Regression
+│       ├── ner_service.py    ← Model inference NER berbasis pattern-matching
+│       ├── place_service.py  ← Logika pengelolaan data profil tempat
+│       └── recommender.py    ← Pencarian semantik menggunakan FAISS & SBERT
+├── data/                     ← Penyimpanan dataset, data terproses, dan indeks
+│   ├── absa_dataset.csv      ← Dataset ulasan untuk training ABSA (1.767 ulasan)
+│   ├── data_dictionary.md    ← Dokumentasi kamus data skema ulasan & tempat
+│   ├── ner_bio_dataset.tsv   ← Dataset anotasi BIO NER format TSV untuk evaluasi
+│   ├── embeddings/           ← Hasil vektorisasi deskripsi & indeks pencarian
+│   │   ├── embeddings.npy    ← Vektor ulasan hasil pemodelan SBERT
+│   │   ├── index.faiss       ← Indeks pencarian FAISS untuk pencarian cepat
+│   │   └── metadata.json     ← Pemetaan indeks FAISS ke profil tempat
+│   ├── ner/                  ← Utilitas pembangun dataset NER
+│   │   ├── generate_ner_dataset.py ← Skrip otomatisasi anotasi tag BIO
+│   │   ├── ner_dataset.tsv   ← Dataset ulasan teranotasi format BIO
+│   │   ├── ner_entities.json ← Daftar entitas kamus NER
+│   │   └── ner_evaluation.json ← Hasil evaluasi token-level model NER
+│   ├── processed/            ← Data hasil pembersihan dan anotasi
+│   │   ├── absa_evaluation.json  ← Laporan metrik evaluasi klasifikasi ABSA
+│   │   ├── absa_pipeline.joblib  ← Serialized pipeline ML untuk ABSA
+│   │   ├── aspek_final.json      ← Daftar aspek akhir yang digunakan
+│   │   ├── place_profiles.json   ← Agregasi ulasan per aspek untuk profil tempat
+│   │   ├── reviews_clean.csv     ← Ulasan bersih setelah preprocessing
+│   │   ├── reviews_tagged.csv    ← Ulasan berlabel aspek & sentimen
+│   │   └── tagging_cache.json    ← Cache anotasi LLM untuk efisiensi
+│   └── raw/                  ← Dataset orisinal belum diproses
+│       ├── corpus_master.csv ← Kumpulan ulasan asli Google Maps (10 tempat)
+│       └── info_tempat.csv   ← Metadata profil lengkap 57 lokasi tempat kemah
+├── demo/                     ← Dokumentasi video demo aplikasi
+│   └── video_demo_link.txt   ← Berkas berisi tautan YouTube video demo aplikasi
+├── evaluation/               ← Data uji untuk evaluasi search engine
+│   ├── ground_truth.json     ← Dataset pencarian relevan buatan pakar
+│   └── results.json          ← Hasil metrik evaluasi pencarian (NDCG, MRR, P, R)
+├── frontend/                 ← Interface Web Aplikasi (Next.js 14 App Router)
+│   ├── src/
+│   │   ├── app/              ← Routing & Halaman Utama Dashboard (Svelte-like UI)
+│   │   ├── components/       ← Komponen UI reusable (Table, Graph, SearchBar)
+│   │   └── lib/              ← Client services untuk komunikasi dengan API Backend
+├── models/                   ← Menyimpan file serialized model hasil training
+│   ├── absa_model.joblib     ← Model Klasifikasi ABSA (TF-IDF + Logistic Regression)
+│   └── ner_model.joblib      ← Model NER Rule-Based Regex & Pattern
+├── notebooks/                ← Skrip Jupyter/Notebook eksekusi terurut (Soal UAS)
+│   ├── soal01_analisis_rancangan.py      ← Implementasi Soal 1 (Rancangan Sistem)
+│   ├── soal02_preprocessing_similarity.py ← Implementasi Soal 2 (MED & Cosine Similarity)
+│   ├── soal03_absa_modeling.py           ← Implementasi Soal 3 (Analisis Sentimen ABSA)
+│   ├── soal04_ner_bio_tagging.py          ← Implementasi Soal 4 (Ekstraksi Entitas & BIO)
+│   └── soal05_integrasi_uiux.py          ← Implementasi Soal 5 (Integrasi API & Verifikasi)
+├── presentation/             ← File pendukung presentasi
+│   └── presentasi_uas_absa_ner.pdf       ← Slide presentasi proyek UAS
+├── proof/                    ← Log eksekusi & screenshot bukti kerja
+│   ├── *.png                 ← Screenshot tampilan UI Frontend & Dashboard
+│   └── log_soal*.txt         ← Output eksekusi konsol untuk pembuktian run
+├── reports/                  ← Hasil visualisasi grafik dan dokumen laporan
+│   ├── Dokumen rancangan.pdf ← Dokumen perancangan sistem awal
+│   ├── laporan_uas_absa_ner.pdf ← Laporan akademis formal UAS NLP lengkap
+│   ├── classification_report.md  ← Hasil evaluasi performa model ABSA
+│   ├── error_analysis.md        ← Analisis kesalahan prediksi model
+│   └── fig*.png                 ← Plot grafik distribusi, heatmap cosine, & metrik model
+├── src/                      ← Pipeline Python modular untuk pemrosesan ML
+│   ├── cps_prompt1.py        ← Anotasi aspek ulasan menggunakan LLM Prompting
+│   ├── cps_prompt2.py        ← Anotasi sentimen ulasan menggunakan LLM Prompting
+│   ├── embedder.py           ← Ekstraksi representasi semantik SBERT & FAISS indexing
+│   ├── evaluator.py          ← Penghitung metrik IR (NDCG@K, MRR@K, Map@K)
+│   ├── ner_entity_extractor.py ← Mesin pencocokan pola regex untuk entitas NER
+│   ├── ollama_client.py      ← Client penghubung LLM lokal (Ollama)
+│   ├── predict.py            ← CLI interface uji coba inferensi ABSA & NER langsung
+│   ├── preprocessing.py      ← Pipeline pembersihan ulasan bahasa Indonesia
+│   ├── profile_builder.py    ← Penyusun profil sentimen tempat berkemah
+│   ├── retriever.py          ← Logika pencarian kedekatan kosinus dengan FAISS
+│   ├── train_absa.py         ← Pelatihan model ML Klasifikasi ABSA & evaluasinya
+│   ├── train_ner.py          ← Pembuatan & pengujian model NER token-level
+│   └── utils.py              ← Utilitas helper penunjang
+├── requirements.txt          ← Daftar library utama Python
+├── .env.example              ← Templat variabel lingkungan (.env)
+└── .gitignore                ← Pengabaian pelacakan Git
 ```
+
+### Deskripsi Direktori Utama
+
+1. **[backend/](file:///d:/.Candra/Project/UAS_NLP/backend)**
+   Menyediakan REST API menggunakan FastAPI untuk melayani request dari frontend. Semua endpoint terpisah secara modular dalam folder `routers/` (misalnya [absa.py](file:///d:/.Candra/Project/UAS_NLP/backend/routers/absa.py), [ner.py](file:///d:/.Candra/Project/UAS_NLP/backend/routers/ner.py), [recommend.py](file:///d:/.Candra/Project/UAS_NLP/backend/routers/recommend.py)) dan dilayani oleh services pendukung di folder `services/`.
+   
+2. **[data/](file:///d:/.Candra/Project/UAS_NLP/data)**
+   Tempat penyimpanan data mentah ([raw/](file:///d:/.Candra/Project/UAS_NLP/data/raw)), data hasil pembersihan ([processed/](file:///d:/.Candra/Project/UAS_NLP/data/processed)), model indeks pencarian ([embeddings/](file:///d:/.Candra/Project/UAS_NLP/data/embeddings)), serta data anotasi manual BIO untuk model pengenal entitas ([ner/](file:///d:/.Candra/Project/UAS_NLP/data/ner)).
+   
+3. **[src/](file:///d:/.Candra/Project/UAS_NLP/src)**
+   Berisi paket kode pemrograman Python utama untuk keseluruhan pipeline data, mulai dari pembersihan teks ([preprocessing.py](file:///d:/.Candra/Project/UAS_NLP/src/preprocessing.py)), pelatihan model klasifikasi ([train_absa.py](file:///d:/.Candra/Project/UAS_NLP/src/train_absa.py)), ekstraksi entitas ([train_ner.py](file:///d:/.Candra/Project/UAS_NLP/src/train_ner.py)), hingga penarikan kemiripan teks semantik ([retriever.py](file:///d:/.Candra/Project/UAS_NLP/src/retriever.py)).
+
+4. **[notebooks/](file:///d:/.Candra/Project/UAS_NLP/notebooks)**
+   Berisi kumpulan modul Python eksperimen yang dinamai terurut sesuai dengan nomor soal UAS (Soal 01 - Soal 05) sebagai bukti penyelesaian sistematis dan run-through bertahap per soal.
+
+5. **[reports/](file:///d:/.Candra/Project/UAS_NLP/reports)**
+   Menyimpan dokumen resmi seperti [laporan_uas_absa_ner.pdf](file:///d:/.Candra/Project/UAS_NLP/reports/laporan_uas_absa_ner.pdf) dan grafik-grafik analisis hasil performa model (distribusi token, heatmap kemiripan, confusion matrix, dsb.) yang diekspor selama proses riset.
+
+6. **[frontend/](file:///d:/.Candra/Project/UAS_NLP/frontend)**
+   Aplikasi visual interaktif (UI/UX) berbasis Next.js. Dirancang untuk memudahkan end-user dan administrator berinteraksi dengan API backend secara modern dan responsif.
 
 ---
 
